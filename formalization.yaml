@@ -11,14 +11,11 @@ project:
     existence of a universal prime-power-like killing exponent n^k, non-vanishing of the optimal
     universal killing exponent, exact prime-factor characterization p | opt(n) <-> p | n,
     and exact closed forms opt(1) = 1 and opt(2) = 2.
-
-authors:
-  - "Romain Santoli"
-
-license: "Apache-2.0"
-
-responsible_maintainers:
-  - "Romain Santoli"
+  authors:
+    - "Romain Santoli"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Romain Santoli"
 
 classification:
   arxiv: ["math.AG", "math.QA"]
@@ -40,25 +37,34 @@ sources:
     type: "web"
     relationship: "formalizes"
     identifier: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean"
+    license: "Apache-2.0"
   - title: "Open Math Agents #4358 (base-change and neutral-component infrastructure lemmas adapted under Apache-2.0)"
     authors: ["Guillaume Baud", "Left to Solve Contributors"]
     type: "web"
     relationship: "adapts"
     identifier: "https://github.com/lefttosolve2/open-math-agents/issues/4358"
-  - title: "Universal power killing exponent, prime-divisor characterization, and exact small ranks for finite locally free group schemes"
+    license: "Apache-2.0"
+  - title: "Universal Killing Exponents for Finite Locally Free Group Schemes (accompanying note paper/PAPER_NOTE.pdf)"
     authors: ["Romain Santoli"]
-    type: "original-proof"
+    type: "paper"
     relationship: "formalizes"
-    identifier: "https://github.com/RoaminS/sga3-group-scheme-exponent-lean4"
+    identifier: "https://github.com/RoaminS/sga3-group-scheme-exponent-lean4/blob/palomar-v4.36/paper/PAPER_NOTE.pdf"
+    license: "Apache-2.0"
 
 automation:
-  methods: ["agent", "copilot"]
-  models: ["Gemini", "Codex"]
-  framework: "Antigravity + formal-ag-forge + lean-colab-mcp"
+  methods:
+    - method: "agent"
+      framework: "Antigravity + formal-ag-forge + lean-colab-mcp"
+      models:
+        - "Gemini"
+        - "Codex"
   tool_setup: >-
     Iterative formalization and adversarial auditing directed by Romain Santoli using
-    Antigravity and Codex, with remote Lean 4 / Mathlib kernel builds and axiom audits
-    verified independently on Google Colab.
+    Antigravity and Codex, with remote Lean 4 / Mathlib kernel builds and lake comparator
+    verification executed on Google Colab.
+
+review:
+  status: "self-assessed"
 
 scope:
   summary: >-
