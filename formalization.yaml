@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Universal Killing Exponents for Finite Locally Free Group Schemes (SGA 3)"
+  description: >-
+    Lean 4 formalization of SGA 3 Exp. VIIA Prop. 8.5 (finite group schemes over fields),
+    SGA 3 Exp. VIIA Cor. 8.5.2 (finite locally free group schemes over reduced bases),
+    Deligne's theorem (finite locally free commutative group schemes over arbitrary
+    commutative rings), and unconditional universal killing exponent results in every rank n >= 1:
+    existence of a universal prime-power-like killing exponent n^k, non-vanishing of the optimal
+    universal killing exponent, exact prime-factor characterization p | opt(n) <-> p | n,
+    and exact closed forms opt(1) = 1 and opt(2) = 2.
+
+authors:
+  - "Romain Santoli"
+
+license: "Apache-2.0"
+
+responsible_maintainers:
+  - "Romain Santoli"
+
+classification:
+  arxiv: ["math.AG", "math.QA"]
+  msc2020: ["14L15", "16T05"]
+
+sources:
+  - title: "Schémas en groupes (SGA 3), Exposé VIIA (Prop. 8.5, Cor. 8.5.2, Rem. 8.5.3) and Exposé VIII (Rem. 7.3.1)"
+    authors: ["Michel Demazure", "Alexander Grothendieck", "Pierre Deligne"]
+    type: "book"
+    relationship: "formalizes"
+    identifier: "https://webusers.imj-prg.fr/~patrick.polo/SGA3/"
+  - title: "Group schemes of prime order"
+    authors: ["John Tate", "Frans Oort"]
+    type: "article"
+    relationship: "formalizes"
+    identifier: "https://www.numdam.org/item/ASENS_1970_4_3_1_1_0/"
+  - title: "Formal Conjectures: FiniteLocallyFreeGroupSchemeExponent"
+    authors: ["The Formal Conjectures Authors"]
+    type: "web"
+    relationship: "formalizes"
+    identifier: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean"
+  - title: "Open Math Agents #4358 (base-change and neutral-component infrastructure lemmas adapted under Apache-2.0)"
+    authors: ["Guillaume Baud", "Left to Solve Contributors"]
+    type: "web"
+    relationship: "adapts"
+    identifier: "https://github.com/lefttosolve2/open-math-agents/issues/4358"
+  - title: "Universal power killing exponent, prime-divisor characterization, and exact small ranks for finite locally free group schemes"
+    authors: ["Romain Santoli"]
+    type: "original-proof"
+    relationship: "formalizes"
+    identifier: "https://github.com/RoaminS/sga3-group-scheme-exponent-lean4"
+
+automation:
+  methods: ["agent", "copilot"]
+  models: ["Gemini", "Codex"]
+  framework: "Antigravity + formal-ag-forge + lean-colab-mcp"
+  tool_setup: >-
+    Iterative formalization and adversarial auditing directed by Romain Santoli using
+    Antigravity and Codex, with remote Lean 4 / Mathlib kernel builds and axiom audits
+    verified independently on Google Colab.
+
+scope:
+  summary: >-
+    Proves all three research-solved variants of killed_by_rank (field, reduced_base,
+    commutative / Deligne) and five unconditional structural theorems on optimal_exponent
+    (exists_power, ne_zero, prime_dvd_iff, one, two). The closed-form value of
+    optimal_exponent n for n >= 3 (in particular whether optimal_exponent 4 = 8) remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []

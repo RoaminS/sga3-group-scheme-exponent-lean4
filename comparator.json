@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.field",
+    "FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.reduced_base",
+    "FiniteLocallyFreeGroupSchemeExponent.killed_by_rank.variants.commutative",
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.exists_power",
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.ne_zero",
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.prime_dvd_iff",
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.one",
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.two"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,99 @@
+/-
+Copyright 2026 The Formal Conjectures Authors and Romain Santoli.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+import Mathlib
+
+/-!
+# Audit Surface (`Challenge.lean`) — Universal Killing Exponents for Finite Locally Free Group Schemes
+
+Statements copied verbatim from `google-deepmind/formal-conjectures`
+(`FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean`), together with five
+unconditional `optimal_exponent` structural theorems. Every theorem here is proved without `sorry`
+or custom axioms in `Solution.lean`.
+-/
+
+namespace FiniteLocallyFreeGroupSchemeExponent
+
+open MonoidAlgebra WithConv
+
+universe u v
+
+/-- The group scheme `Spec A` of a commutative Hopf algebra `A` over `R` is killed by `m` when
+the `m`-th convolution power of `AlgHom.id R A` is the convolution unit. -/
+def IsKilledBy (R : Type u) [CommRing R] (A : Type v) [CommRing A] [HopfAlgebra R A]
+    (m : ℕ) : Prop :=
+  toConv (AlgHom.id R A) ^ m = 1
+
+/-- A positive integer `m` is a universal killing exponent in rank `n` if every finite locally
+free group scheme of rank `n`, over every commutative ring, is killed by `m`.
+
+The hypotheses that `A` is finite and projective over `R`, with constant `rankAtStalk` equal to
+`n`, express that the group scheme is finite locally free of rank `n`. -/
+def IsUniversalKillingExponent (n m : ℕ+) : Prop :=
+  ∀ (R : Type u) [CommRing R] (A : Type v) [CommRing A] [HopfAlgebra R A]
+    [Module.Finite R A] [Module.Projective R A],
+    Module.rankAtStalk (R := R) A = (fun _ ↦ (n : ℕ)) → IsKilledBy R A m
+
+/-- Over a field the answer is affirmative: a finite group scheme of rank `n` over a field is
+killed by `n`. This is [SGA 3], Exp. VIIA, Prop. 8.5. -/
+theorem killed_by_rank.variants.field (n : ℕ+) (k : Type*) [Field k] (A : Type*) [CommRing A]
+    [HopfAlgebra k A] [Module.Finite k A] (hn : Module.finrank k A = (n : ℕ)) :
+    IsKilledBy k A n := by
+  sorry
+
+/-- Over a reduced base ring the answer is affirmative: every finite locally free group scheme of
+rank `n` over a reduced commutative ring is killed by `n`. This is [SGA 3], Exp. VIIA, Cor. 8.5.2. -/
+theorem killed_by_rank.variants.reduced_base (n : ℕ+) (R : Type*) [CommRing R] [IsReduced R]
+    (A : Type*) [CommRing A] [HopfAlgebra R A] [Module.Finite R A] [Module.Projective R A]
+    (hn : Module.rankAtStalk (R := R) A = fun _ ↦ (n : ℕ)) :
+    IsKilledBy R A n := by
+  sorry
+
+/-- Deligne's theorem: a finite locally free commutative group scheme of rank `n` over any
+commutative ring is killed by `n`. See [SGA 3], Exp. VIIA, Rem. 8.5.3 and [TO70], p. 4. -/
+theorem killed_by_rank.variants.commutative (n : ℕ+) (R : Type*) [CommRing R] (A : Type*)
+    [CommRing A] [HopfAlgebra R A] [Coalgebra.IsCocomm R A] [Module.Finite R A]
+    [Module.Projective R A]
+    (hn : Module.rankAtStalk (R := R) A = fun _ ↦ (n : ℕ)) :
+    IsKilledBy R A n := by
+  sorry
+
+/-- For every rank `n ≥ 1`, there exists `k ≥ 1` such that `n ^ k` is a universal killing
+exponent in rank `n`. -/
+theorem optimal_exponent.variants.exists_power (n : ℕ+) :
+    ∃ k : ℕ+, IsUniversalKillingExponent.{0, 0} n (n ^ (k : ℕ)) := by
+  sorry
+
+/-- In every rank `n ≥ 1`, the optimal universal killing exponent is nonzero. -/
+theorem optimal_exponent.variants.ne_zero (n : ℕ+) :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} n m} : Set ℕ) ≠ 0 := by
+  sorry
+
+/-- A prime `p` divides the optimal universal killing exponent in rank `n` iff `p ∣ n`. -/
+theorem optimal_exponent.variants.prime_dvd_iff (n : ℕ+) (p : ℕ) (hp : p.Prime) :
+    p ∣ sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} n m} : Set ℕ) ↔ p ∣ (n : ℕ) := by
+  sorry
+
+/-- In rank `1`, the optimal universal killing exponent is `1`. -/
+theorem optimal_exponent.variants.one :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 1 m} : Set ℕ) = 1 := by
+  sorry
+
+/-- In rank `2`, the optimal universal killing exponent is `2`. -/
+theorem optimal_exponent.variants.two :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 2 m} : Set ℕ) = 2 := by
+  sorry
+
+end FiniteLocallyFreeGroupSchemeExponent
