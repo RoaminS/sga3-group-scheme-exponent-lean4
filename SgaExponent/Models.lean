@@ -16,7 +16,6 @@ limitations under the License.
 module
 
 public import SgaExponent.Obstruction
-public import Counterexamples.GrothendieckPower
 
 @[expose] public section
 
@@ -88,19 +87,6 @@ theorem isKilledBy_of_isUniversalKillingExponent (n m : ℕ+)
     IsKilledBy R (MonoidAlgebra R (Multiplicative (ZMod (n : ℕ)))) (m : ℕ) :=
   haveI : NeZero (n : ℕ) := ⟨n.ne_zero⟩
   h R _ (rankAtStalk_monoidAlgebra R n)
-
-
-open Counterexample.GrothendieckPower in
-theorem rankFour_order : IsKilledBy R A 8 ∧ ¬ IsKilledBy R A 4 :=
-  ⟨universalPoint_pow_eight, universalPoint_pow_four_ne_one⟩
-
-open Counterexample.GrothendieckPower in
-theorem four_not_universal : ¬ IsUniversalKillingExponent.{0, 0} 4 4 := by
-  intro h
-  apply universalPoint_pow_four_ne_one
-  apply h R A
-  funext p
-  simp [Module.rankAtStalk_eq_finrank_of_free, finrank_A]
 
 theorem rank_dvd_of_mu_killed (n m : ℕ) [NeZero n]
     (h : IsKilledBy ℚ (MonoidAlgebra ℚ (Multiplicative (ZMod n))) m) : n ∣ m := by
