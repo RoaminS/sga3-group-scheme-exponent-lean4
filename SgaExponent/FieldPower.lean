@@ -1,4 +1,8 @@
-import SgaExponent.Functoriality
+module
+
+public import SgaExponent.Functoriality
+
+@[expose] public section
 
 namespace SgaExponent
 
@@ -338,8 +342,7 @@ private lemma leftTrans_mul {k A : Type*} [CommRing k] [CommRing A] [HopfAlgebra
         congr 1; congr 1
         apply TensorProduct.ext'
         intro xy z
-        induction xy using TensorProduct.induction_on with
-        | zero => simp
+        induction xy using TensorProduct.inductionOn with
         | tmul x y =>
           simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.assoc_tmul,
             LinearMap.lTensor_tmul, TensorProduct.map_tmul, LinearMap.mul'_apply,
@@ -594,7 +597,7 @@ private lemma local_finrank_eq_prime_pow (k : Type*) [Field k] [IsAlgClosed k]
       ∃ r : ℕ, Module.finrank k A₁ = p ^ r := by
   intro d
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
     intro A₁ _ _ _ N hd hN
     classical
     let ε := Bialgebra.counitAlgHom k A₁
@@ -741,8 +744,7 @@ private lemma local_finrank_eq_prime_pow (k : Type*) [Field k] [IsAlgClosed k]
             suffices hgen : ∀ z : A₁ ⊗[k] A₁, (diffMap z) ^ p = 0 by
               rw [hw_eq]; exact hgen w
             intro z
-            induction z using TensorProduct.induction_on with
-            | zero => simp [zero_pow hp_pos.ne']
+            induction z using TensorProduct.inductionOn with
             | add z₁ z₂ ih₁ ih₂ =>
               rw [map_add, add_pow_char, ih₁, ih₂, add_zero]
             | tmul u v =>

@@ -13,8 +13,12 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import SgaExponent.Obstruction
-import Counterexamples.GrothendieckPower
+module
+
+public import SgaExponent.Obstruction
+public import Counterexamples.GrothendieckPower
+
+@[expose] public section
 
 namespace FiniteLocallyFreeGroupSchemeExponent
 

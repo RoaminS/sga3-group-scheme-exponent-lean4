@@ -1,2 +1,4 @@
-import SgaExponent.MainTheorem
-import SgaExponent.Deligne
+module
+
+public import SgaExponent.MainTheorem
+public import SgaExponent.Deligne

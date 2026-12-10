@@ -1,4 +1,6 @@
-import SgaExponent.MainTheorem
+module
+
+public import SgaExponent.MainTheorem
 
 /-!
 # Deligne's theorem and exact optimal exponents in ranks 1 and 2
@@ -10,6 +12,8 @@ Proves:
 2. `optimal_exponent_one` and `optimal_exponent_two`: exact determination of `optimal_exponent`
    at ranks `1` and `2`, using universal cocommutativity of rank-2 Hopf algebras over local rings.
 -/
+
+@[expose] public section
 
 namespace FiniteLocallyFreeGroupSchemeExponent
 
@@ -160,12 +164,10 @@ private lemma coassoc_swapMid_cocomm {R A : Type*} [CommRing R] [CommRing A] [Ho
         (TensorProduct.assoc R A A (A ⊗[R] A)).toLinearMap := by
     apply TensorProduct.ext'
     intro ab cd
-    induction ab using TensorProduct.induction_on with
-    | zero => simp
+    induction ab using TensorProduct.inductionOn with
     | add u v ihu ihv => simp [TensorProduct.add_tmul, map_add, ihu, ihv]
     | tmul a b =>
-      induction cd using TensorProduct.induction_on with
-      | zero => simp
+      induction cd using TensorProduct.inductionOn with
       | add u v ihu ihv => simp [TensorProduct.tmul_add, map_add, ihu, ihv]
       | tmul c d =>
         simp [swapMid]

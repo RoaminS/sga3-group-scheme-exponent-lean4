@@ -13,13 +13,17 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import SgaExponent
+module
+
+public import SgaExponent
 
 /-!
 # Proof Surface (`Solution.lean`) — Universal Killing Exponents for Finite Locally Free Group Schemes
 
 Supplies complete, kernel-checked proofs for all eight declarations in `Challenge.lean`.
 -/
+
+@[expose] public section
 
 namespace FiniteLocallyFreeGroupSchemeExponent
 

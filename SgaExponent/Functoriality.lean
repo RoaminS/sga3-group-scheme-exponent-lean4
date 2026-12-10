@@ -1,4 +1,8 @@
-import SgaExponent.Bridge
+module
+
+public import SgaExponent.Bridge
+
+@[expose] public section
 
 namespace SgaExponent
 

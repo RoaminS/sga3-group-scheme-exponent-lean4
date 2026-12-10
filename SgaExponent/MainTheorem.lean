@@ -1,6 +1,10 @@
-import SgaExponent.Models
-import SgaExponent.Functoriality
-import SgaExponent.FieldPower
+module
+
+public import SgaExponent.Models
+public import SgaExponent.Functoriality
+public import SgaExponent.FieldPower
+
+@[expose] public section
 
 namespace FiniteLocallyFreeGroupSchemeExponent
 
@@ -153,7 +157,7 @@ theorem exists_universal_power_killing_exponent (n : ℕ+) :
     have h := (killed_iff_table_powers bf M).mp (field_killed_pow n K (TableAlg tf) hr) i j
     rw [framedTable_tableBasis tf] at h
     change f (b₀.coord j (coordinatePower B A₀ M (b₀ i) - coordinatePower B A₀ 0 (b₀ i))) = 0
-    rw [map_sub, map_sub, sub_eq_zero]
+    rw [map_sub (b₀.coord j), RingHom.map_sub, sub_eq_zero]
     change f (b₀.repr (coordinatePower B A₀ M (b₀ i)) j) =
       f (b₀.repr (coordinatePower B A₀ 0 (b₀ i)) j)
     rw [convPowers_eq_coordinatePower, convPowers_eq_coordinatePower, ht,

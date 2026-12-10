@@ -13,7 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Audit Surface (`Challenge.lean`) — Universal Killing Exponents for Finite Locally Free Group Schemes
@@ -23,6 +25,8 @@ Statements copied verbatim from `google-deepmind/formal-conjectures`
 unconditional `optimal_exponent` structural theorems. Every theorem here is proved without `sorry`
 or custom axioms in `Solution.lean`.
 -/
+
+@[expose] public section
 
 namespace FiniteLocallyFreeGroupSchemeExponent
 

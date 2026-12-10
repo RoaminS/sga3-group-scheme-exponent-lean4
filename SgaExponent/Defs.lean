@@ -1,4 +1,8 @@
-import SgaExponent.Obstruction
+module
+
+public import SgaExponent.Obstruction
+
+@[expose] public section
 
 namespace SgaExponent
 

@@ -1,4 +1,8 @@
-import SgaExponent.Defs
+module
+
+public import SgaExponent.Defs
+
+@[expose] public section
 
 namespace SgaExponent
 
@@ -104,12 +108,12 @@ theorem coord_bilinear {ι κ τ : Type*} [Fintype ι] [Fintype κ] {V W Z : Typ
       rw [coord_linear c d (f (b i)) y k, Finset.mul_sum]
       simp only [mul_assoc]
 
-private theorem eval_basis {ι V W : Type*} [AddCommGroup V] [Module R V] [AddCommGroup W]
+theorem eval_basis {ι V W : Type*} [AddCommGroup V] [Module R V] [AddCommGroup W]
     [Module R W] (b : Module.Basis ι R V) (f g : V →ₗ[R] W) (x : V)
     (h : ∀ i, f (b i) = g (b i)) : f x = g x :=
   LinearMap.congr_fun (b.ext h) x
 
-private theorem eq_of_coords {ι V : Type*} [AddCommGroup V] [Module R V]
+theorem eq_of_coords {ι V : Type*} [AddCommGroup V] [Module R V]
     (b : Module.Basis ι R V) {x y : V} (h : ∀ j, b.coord j x = b.coord j y) : x = y :=
   b.repr.injective (Finsupp.ext h)
 
@@ -150,7 +154,7 @@ instance : Module R (TableAlg t) where
   add_smul r s x := TableAlg.ext (add_smul r s x.coords)
   zero_smul x := TableAlg.ext (zero_smul R x.coords)
 
-private def carrierLinearEquiv : TableAlg t ≃ₗ[R] (Fin n → R) where
+def carrierLinearEquiv : TableAlg t ≃ₗ[R] (Fin n → R) where
   toFun := TableAlg.coords
   invFun := TableAlg.mk
   left_inv _ := rfl
@@ -167,21 +171,21 @@ def tableBasis : Module.Basis (Fin n) R (TableAlg t) :=
 
 namespace TableAlg
 
-private def product : TableAlg t →ₗ[R] TableAlg t →ₗ[R] TableAlg t :=
+def product : TableAlg t →ₗ[R] TableAlg t →ₗ[R] TableAlg t :=
   (tableBasis t).constr R fun i => (tableBasis t).constr R fun j =>
     (tableBasis t).equivFun.symm fun k => t.val (.mul i j k)
 
-private def identityVector : TableAlg t := (tableBasis t).equivFun.symm fun i => t.val (.unit i)
+def identityVector : TableAlg t := (tableBasis t).equivFun.symm fun i => t.val (.unit i)
 
-private theorem product_basis (i j k : Fin n) :
+theorem product_basis (i j k : Fin n) :
     (tableBasis t).coord k (product t (tableBasis t i) (tableBasis t j)) = t.val (.mul i j k) := by
   simp only [product, Module.Basis.constr_basis, Module.Basis.coord_equivFun_symm]
 
-private theorem identity_coord (j : Fin n) :
+theorem identity_coord (j : Fin n) :
     (tableBasis t).coord j (identityVector t) = t.val (.unit j) :=
   (tableBasis t).coord_equivFun_symm _ _
 
-private theorem product_comm (x y : TableAlg t) : product t x y = product t y x := by
+theorem product_comm (x y : TableAlg t) : product t x y = product t y x := by
   let b := tableBasis t
   apply eval_basis b ((product t).flip y) (product t y) x
   intro i
@@ -193,7 +197,7 @@ private theorem product_comm (x y : TableAlg t) : product t x y = product t y x 
     (sub_eq_zero.mp (t.property (.comm i j l))) :
       b.coord l (product t (b i) (b j)) = b.coord l (product t (b j) (b i)))
 
-private theorem product_assoc (x y z : TableAlg t) :
+theorem product_assoc (x y z : TableAlg t) :
     product t (product t x y) z = product t x (product t y z) := by
   let b := tableBasis t
   let μ := product t
@@ -212,7 +216,7 @@ private theorem product_assoc (x y z : TableAlg t) :
       simpa only [b, μ, product_basis] using sub_eq_zero.mp (t.property (.assoc i j k l))
     _ = _ := (coord_linear b b (μ (b i)) _ l).symm
 
-private theorem identity_mul (x : TableAlg t) : product t (identityVector t) x = x := by
+theorem identity_mul (x : TableAlg t) : product t (identityVector t) x = x := by
   let b := tableBasis t
   apply eval_basis b (product t (identityVector t)) LinearMap.id x
   intro i
@@ -226,12 +230,12 @@ private theorem identity_mul (x : TableAlg t) : product t (identityVector t) x =
       rw [b.repr_self_apply]
       simpa only [b, identity_coord, product_basis] using sub_eq_zero.mp (t.property (.unit i l))
 
-private theorem smul_product_left (r : R) (x y : TableAlg t) :
+theorem smul_product_left (r : R) (x y : TableAlg t) :
     product t (r • x) y = r • product t x y := by
   have := ((product t).flip y).map_smul r x
   simpa only [LinearMap.flip_apply] using this
 
-private theorem smul_product_right (r : R) (x y : TableAlg t) :
+theorem smul_product_right (r : R) (x y : TableAlg t) :
     product t x (r • y) = r • product t x y :=
   (product t x).map_smul r y
 
@@ -258,7 +262,7 @@ section Coordinates
 
 variable {V : Type*} [CommRing V] [Algebra R V]
 
-private def entries (b : Module.Basis (Fin n) R V) (d : V →ₗ[R] V ⊗[R] V)
+def entries (b : Module.Basis (Fin n) R V) (d : V →ₗ[R] V ⊗[R] V)
     (e : V →ₗ[R] R) (s : V →ₗ[R] V) : Slot n → R
   | .mul i j k => b.coord k (b i * b j)
   | .unit i => b.coord i 1
@@ -266,7 +270,7 @@ private def entries (b : Module.Basis (Fin n) R V) (d : V →ₗ[R] V ⊗[R] V)
   | .eps i => e (b i)
   | .antipode i j => b.coord j (s (b i))
 
-private theorem scalar_column {ι : Type*} [Fintype ι] (b : Module.Basis ι R V)
+theorem scalar_column {ι : Type*} [Fintype ι] (b : Module.Basis ι R V)
     (f : V →ₗ[R] R) (x : V) : f x = ∑ i, b.coord i x * f (b i) := by
   calc
     f x = f (∑ i, b.repr x i • b i) := by rw [b.sum_repr x]
@@ -276,30 +280,29 @@ private theorem scalar_column {ι : Type*} [Fintype ι] (b : Module.Basis ι R V
       rw [map_smul, smul_eq_mul]
     _ = ∑ i, b.coord i x * f (b i) := rfl
 
-private theorem coord_tmul {ι κ U W : Type*} [AddCommGroup U] [AddCommGroup W]
+theorem coord_tmul {ι κ U W : Type*} [AddCommGroup U] [AddCommGroup W]
     [Module R U] [Module R W] (b : Module.Basis ι R U) (c : Module.Basis κ R W)
     (x : U) (y : W) (i : ι) (j : κ) :
     (b.tensorProduct c).coord (i,j) (x ⊗ₜ[R] y) = b.coord i x * c.coord j y := by
   simp [Module.Basis.coord_apply, Module.Basis.tensorProduct_repr_tmul_apply, smul_eq_mul, mul_comm]
 
-private theorem coord_assoc_tmul (b : Module.Basis (Fin n) R V) (z : V ⊗[R] V) (y : V)
+theorem coord_assoc_tmul (b : Module.Basis (Fin n) R V) (z : V ⊗[R] V) (y : V)
     (a u v : Fin n) : (b.tensorProduct (b.tensorProduct b)).coord (a,(u,v))
       (TensorProduct.assoc R V V V (z ⊗ₜ[R] y)) =
       (b.tensorProduct b).coord (a,u) z * b.coord v y := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | tmul x w =>
     simp only [TensorProduct.assoc_tmul, coord_tmul]
     ring
   | add x w hx hw =>
     rw [TensorProduct.add_tmul, map_add, map_add, map_add, hx, hw, add_mul]
 
-private theorem coord_basis {ι W : Type*} [DecidableEq ι] [AddCommGroup W] [Module R W]
+theorem coord_basis {ι W : Type*} [DecidableEq ι] [AddCommGroup W] [Module R W]
     (b : Module.Basis ι R W) (i j : ι) :
     b.coord j (b i) = if i = j then 1 else 0 := b.repr_self_apply i j
 
 /-- Scalar coordinates of the two sides of each identity in a frame. -/
-private def diagram (b : Module.Basis (Fin n) R V) (d : V →ₗ[R] V ⊗[R] V)
+def diagram (b : Module.Basis (Fin n) R V) (d : V →ₗ[R] V ⊗[R] V)
     (e : V →ₗ[R] R) (s : V →ₗ[R] V) : Law n → R
   | .assoc i j k l => b.coord l ((b i * b j) * b k) - b.coord l (b i * (b j * b k))
   | .comm i j l => b.coord l (b i * b j) - b.coord l (b j * b i)
@@ -323,7 +326,7 @@ private def diagram (b : Module.Basis (Fin n) R V) (d : V →ₗ[R] V ⊗[R] V)
   | .rightAntipode i j =>
     b.coord j (LinearMap.mul' R V (s.lTensor V (d (b i)))) - b.coord j (e (b i) • (1 : V))
 
-private theorem diagram_eq_residual (b : Module.Basis (Fin n) R V) (d : V →ₗ[R] V ⊗[R] V)
+theorem diagram_eq_residual (b : Module.Basis (Fin n) R V) (d : V →ₗ[R] V ⊗[R] V)
     (e : V →ₗ[R] R) (s : V →ₗ[R] V) (l : Law n) :
     diagram b d e s l = residual (entries b d e s) l := by
   let B := b.tensorProduct b
@@ -418,18 +421,18 @@ theorem framedTable_law (b : Module.Basis (Fin n) R A) (l : Law n) :
 
 namespace TableAlg
 
-private def coproduct : TableAlg t →ₗ[R] TableAlg t ⊗[R] TableAlg t :=
+def coproduct : TableAlg t →ₗ[R] TableAlg t ⊗[R] TableAlg t :=
   (tableBasis t).constr R fun i =>
     ((tableBasis t).tensorProduct (tableBasis t)).equivFun.symm fun jk =>
       t.val (.delta i jk.1 jk.2)
 
-private def augment : TableAlg t →ₗ[R] R :=
+def augment : TableAlg t →ₗ[R] R :=
   (tableBasis t).constr R fun i => t.val (.eps i)
 
-private def inverseMap : TableAlg t →ₗ[R] TableAlg t :=
+def inverseMap : TableAlg t →ₗ[R] TableAlg t :=
   (tableBasis t).constr R fun i => (tableBasis t).equivFun.symm fun j => t.val (.antipode i j)
 
-private theorem tensors_eq : entries (tableBasis t) (coproduct t) (augment t) (inverseMap t) = t.val := by
+theorem tensors_eq : entries (tableBasis t) (coproduct t) (augment t) (inverseMap t) = t.val := by
   funext k
   cases k with
   | mul i j k => exact product_basis t i j k
@@ -438,7 +441,7 @@ private theorem tensors_eq : entries (tableBasis t) (coproduct t) (augment t) (i
   | eps i => simp only [entries, augment, Module.Basis.constr_basis]
   | antipode i j => simp only [entries, inverseMap, Module.Basis.constr_basis, Module.Basis.coord_equivFun_symm]
 
-private theorem laws (l : Law n) :
+theorem laws (l : Law n) :
     diagram (tableBasis t) (coproduct t) (augment t) (inverseMap t) l = 0 := by
   rw [diagram_eq_residual, tensors_eq]
   exact t.property l
@@ -471,7 +474,7 @@ instance : Coalgebra R (TableAlg t) where
       TensorProduct.mk_apply, LinearMap.flip_apply] using sub_eq_zero.mp (laws t (.rightCounit i j))
 
 /-- Extension from basis pairs of the multiplicativity of a linear map. -/
-private theorem multiplicative {V W : Type*} [CommRing V] [Algebra R V]
+theorem multiplicative {V W : Type*} [CommRing V] [Algebra R V]
     [CommRing W] [Algebra R W] (b : Module.Basis (Fin n) R V) (f : V →ₗ[R] W)
     (h : ∀ i j, f (b i * b j) = f (b i) * f (b j)) (x y : V) :
     f (x*y) = f x * f y := by
