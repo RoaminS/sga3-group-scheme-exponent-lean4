@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\sloppy
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\detop}{det}
+
+\title[Universal Killing Exponents for Finite Locally Free Group Schemes]{Universal Killing Exponents, Exact Field/Reduced/Commutative Theorems, and Prime Support for Finite Locally Free Group Schemes}
+
+\author{Romain}
+\date{December 10, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Grothendieck asked in SGA~3 whether every finite locally free group scheme $G$ of rank $n$ over an arbitrary commutative ring $R$ is killed by $n$. While this holds for commutative group schemes (Deligne) and over fields or reduced bases (SGA~3), a rank-$4$ non-commutative counterexample over a finite non-reduced ring (formalized in Mathlib as \texttt{Counterexamples.GrothendieckPower}) shows that the answer is negative in general, leaving open the determination of the optimal universal killing exponent $\operatorname{opt}(n)$ as a function of $n$.
+
+We give a completely self-contained formalization in Lean~4 (\texttt{v4.33.1}, Mathlib \texttt{0df444a36})---verified with zero \texttt{sorry}, zero warnings, and only standard axioms across $74$ audited declarations---establishing eight unconditional theorems:
+\begin{enumerate}
+  \item For every $n \ge 1$, there exists $k \ge 1$ such that $n^k$ is a universal killing exponent in rank $n$; consequently $\operatorname{opt}(n) \ne 0$, and a prime $p$ divides $\operatorname{opt}(n)$ if and only if $p$ divides $n$.
+  \item Every finite locally free group scheme of rank $n$ over a field (SGA~3, Exp.~VIIA, Prop.~8.5) or over any reduced commutative ring (SGA~3, Exp.~VIIA, Cor.~8.5.2) is killed by $n$.
+  \item Every commutative finite locally free group scheme of rank $n$ over an arbitrary commutative ring is killed by $n$ (Deligne's theorem), via an elementary shear-automorphism determinant argument.
+  \item Exact values in small ranks: $\operatorname{opt}(1) = 1$ and $\operatorname{opt}(2) = 2$.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Let $R$ be a commutative ring and let $A$ be a commutative Hopf algebra over $R$ whose underlying $R$-module is finitely generated and projective of constant rank $n \ge 1$ at every prime ideal of $R$ (so $G = \Spec A$ is a finite locally free group scheme of rank $n$ over $\Spec R$, not assumed commutative, i.e., $A$ is not assumed cocommutative). For $m \in \mathbb{N}$, let $P_m = \id_A^{*m} \in \End_{R\text{-}\mathrm{Alg}}(A)$ denote the $m$-th convolution power of the identity endomorphism of $A$, with $P_0 = \eta \circ \varepsilon$ the convolution unit. We say that $G$ (or $A$) is \emph{killed by $m$} if $P_m = P_0$.
+
+A positive integer $m \in \mathbb{N}^+$ is a \emph{universal killing exponent in rank $n$} if every finite locally free commutative Hopf algebra of constant rank $n$, over every commutative ring $R$, is killed by $m$. Following the formalization of Grothendieck's question (SGA~3, Exp.~VIII, Rem.~7.3.1 \cite{SGA3}) in DeepMind's \texttt{FormalConjectures} repository \cite{FormalConjectures}, define
+\[
+  \operatorname{opt}(n) \;:=\; \inf \bigl\{\, m \in \mathbb{N}^+ \mid m \text{ is a universal killing exponent in rank } n \,\bigr\} \in \mathbb{N},
+\]
+with the convention $\inf \emptyset = 0$.
+
+By Deligne's theorem \cite{TateOort1970}, every commutative finite locally free group scheme of rank $n$ is killed by $n$; by SGA~3, Exp.~VIIA, Prop.~8.5 and Cor.~8.5.2, the same holds over any field or reduced base ring, and works by Murty--Zong \cite{MurtyZong2016} and Torti \cite{Torti2024,Torti2026} establish positive cases over non-reduced rings. However, over non-reduced bases in general, Mathew's rank-$4$ example \cite{Mathew2026} (formalized in Mathlib as \texttt{Counterexamples.GrothendieckPower}) is not killed by $4$ (though it is killed by $8$), and prime-square rank-$p^2$ counterexamples were subsequently constructed \cite{GrothendieckRankP2}. This leaves open both whether $\operatorname{opt}(n)$ is always positive (i.e., whether a universal killing exponent even exists in every rank $n$) and what its exact closed-form value is.
+
+Our formalization resolves all three classical variant theorems from \cite{FormalConjectures} unconditionally, proves universal existence and exact prime support for all $n \ge 1$, and determines $\operatorname{opt}(1)$ and $\operatorname{opt}(2)$ exactly.
+
+\begin{theorem}[Existence of a universal power killing exponent]\label{thm:main}
+For every $n \in \mathbb{N}^+$, there exists $k \in \mathbb{N}^+$ such that $n^k$ is a universal killing exponent in rank $n$.
+\end{theorem}
+
+\begin{corollary}\label{cor:nonzero}
+For every $n \in \mathbb{N}^+$, $\operatorname{opt}(n) \ne 0$.
+\end{corollary}
+
+\begin{corollary}[Prime support]\label{cor:primes}
+For every $n \in \mathbb{N}^+$ and every prime $p$, one has $p \mid \operatorname{opt}(n)$ if and only if $p \mid n$.
+\end{corollary}
+
+\begin{theorem}[Exact order over fields and reduced bases; SGA~3, Exp.~VIIA]\label{thm:field-reduced}
+Let $n \in \mathbb{N}^+$.
+\begin{enumerate}
+  \item Over any field $k$, every commutative Hopf algebra $A$ over $k$ with $\dim_k A = n$ is killed by $n$.
+  \item Over any reduced commutative ring $R$, every finite locally free commutative Hopf algebra $A$ over $R$ of constant stalk rank $n$ is killed by $n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Deligne's theorem and exact small ranks]\label{thm:deligne-small}
+\begin{enumerate}
+  \item For every $n \in \mathbb{N}^+$ and every commutative ring $R$, every cocommutative commutative finite locally free Hopf algebra $A$ over $R$ of constant stalk rank $n$ is killed by $n$.
+  \item One has $\operatorname{opt}(1) = 1$ and $\operatorname{opt}(2) = 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Honest scope and open problem]
+Theorem~\ref{thm:main} obtains the exponent $k$ non-constructively via the nilpotence index of a finitely generated ideal in the universal framed Hopf ring $B_n$. Determining the exact closed-form value of $\operatorname{opt}(n)$ for $n \ge 3$---in particular, deciding whether $\operatorname{opt}(4) = 8$ or strictly larger---remains open.
+\end{remark}
+
+\section{Universal Framed Hopf Algebras}
+
+Fix $n \ge 1$. Any finite free commutative Hopf algebra $A$ of rank $n$ over a commutative ring $R$, equipped with an $R$-basis $b = (b_0,\dots,b_{n-1})$, is determined by its finite tuple of structure constants $t \colon \mathrm{Slot}(n) \to R$ recording the multiplication $b_i b_j = \sum_k \mu_{i,j}^k b_k$, unit $1 = \sum_i u_i b_i$, comultiplication $\Delta(b_i) = \sum_{a,b} \delta_i^{a,b} b_a \otimes b_b$, counit $\varepsilon(b_i) = \epsilon_i$, and antipode $S(b_i) = \sum_j s_i^j b_j$.
+
+The twelve Hopf algebra axioms (associativity, commutativity, left/right unit, coassociativity, left/right counit, compatibility of $\Delta$ and $\varepsilon$ with multiplication and unit, and left/right antipode laws) express themselves as a finite family of polynomial equations $r_\ell(t) = 0$ ($\ell \in \mathrm{Law}(n)$) in the variables $X_\sigma$ ($\sigma \in \mathrm{Slot}(n)$) over $\mathbb{Z}$.
+
+\begin{definition}[Universal framed Hopf ring]
+Let $I_{\mathrm{law}} \subset \mathbb{Z}[\mathrm{Slot}(n)]$ be the ideal generated by $\{r_\ell(X)\}_{\ell \in \mathrm{Law}(n)}$, and define the \emph{universal framed Hopf ring}
+\[
+  B_n \;:=\; \mathbb{Z}[\mathrm{Slot}(n)] / I_{\mathrm{law}}.
+\]
+\end{definition}
+
+Because $\mathrm{Slot}(n)$ is finite, $B_n$ is a finitely generated $\mathbb{Z}$-algebra, hence Noetherian. The tautological tuple $t_{\mathrm{univ}} \colon \mathrm{Slot}(n) \to B_n$ satisfies all twelve Hopf laws and therefore defines a finite free commutative Hopf algebra $A_0 = \mathrm{TableAlg}(t_{\mathrm{univ}})$ over $B_n$ with canonical basis $b_0$. Conversely, any framed rank-$n$ commutative Hopf algebra $(A, b)$ over a commutative ring $S$ induces a unique ring homomorphism $\varphi \colon B_n \to S$ specializing $t_{\mathrm{univ}}$ to the structure constants of $(A, b)$, and matrix entries of convolution powers $P_m$ commute with arbitrary ring homomorphisms $R \to S$.
+
+\section{Exact Order Over Fields and Reduced Bases}
+
+Our formalization establishes both a short trace-commutator uniform power bound $n^{n+1}$ and the sharp SGA~3 theorem that every rank-$n$ group scheme over a field or reduced ring is killed by $n$ itself.
+
+\begin{lemma}[Trace-commutator lemma]\label{lem:trace}
+Let $A$ be a finite-dimensional commutative algebra over a field $K$. If there exist a $K$-derivation $D \colon A \to A$ and an element $x \in A$ such that $D(x) \in A^\times$, then $(\dim_K A : K) = 0$.
+\end{lemma}
+
+\begin{proof}
+Set $d := D(x)^{-1} D$, which is again a $K$-derivation satisfying $d(x) = 1$, and let $L_x \colon A \to A$ be multiplication by $x$. By the Leibniz rule, $(d \circ L_x - L_x \circ d)(y) = d(xy) - x\,d(y) = y$, so taking the $K$-linear trace yields $(\dim_K A : K) = \Tr_K(\id_A) = \Tr_K(d \circ L_x) - \Tr_K(L_x \circ d) = 0$.
+\end{proof}
+
+\begin{proposition}[Prime-power rank of local Hopf algebras over $\overline{k}$]\label{prop:local-prime-pow}
+Let $k$ be an algebraically closed field of prime characteristic $p$, and let $A_1$ be a finite-dimensional commutative Hopf algebra over $k$ whose augmentation ideal $\mathfrak{m} = \Ker(\varepsilon)$ satisfies $\mathfrak{m}^N = 0$. Then there exists $r \in \mathbb{N}$ such that $\dim_k A_1 = p^r$, and $A_1$ is killed by $p^r$.
+\end{proposition}
+
+\begin{proof}[Proof outline]
+We induct strongly on $\dim_k A_1$. If $\mathfrak{m} = 0$, then $A_1 \cong k$ has dimension $p^0 = 1$. Otherwise $\mathfrak{m} \ne 0$, and the Frobenius kernel $K := \{a \in A_1 \mid a^p = 0\}$ is a nonzero ideal (since $\mathfrak{m}$ is nilpotent). Using $p$-th roots in $k = \overline{k}$ and a $k$-linear retraction onto the image of $x \mapsto x^p$, one verifies that $\Delta(K) \subseteq K \otimes A_1 + A_1 \otimes K$ and $S(K) \subseteq K$, so $K$ is a Hopf ideal and $A_1 / K$ is a strictly smaller local Hopf algebra; by induction $\dim_k (A_1 / K) = p^{r_0}$, whence the subalgebra $B := \{a^p \mid a \in A_1\} \subseteq A_1$ also satisfies $\dim_k B = p^{r_0}$.
+
+Next, choose lifts $x_1, \dots, x_s \in \mathfrak{m}$ of a $k$-basis of $\mathfrak{m}/\mathfrak{m}^2$, dual functionals $D_i \colon A_1 \to k$ vanishing on $k \cdot 1 + \mathfrak{m}^2$ with $D_i(x_j) = \delta_{ij}$, and left-invariant $k$-derivations $\delta_i := (\id_{A_1} \otimes D_i) \circ \Delta_{A_1}$. Each $\delta_i$ vanishes on $B$ (since $\delta_i(a^p) = p a^{p-1}\delta_i(a) = 0$), and the Jacobian matrix $J_{ij} := \delta_i(x_j)$ satisfies $\varepsilon(\det J) = \det I_s = 1 \ne 0$, so $J \in \mathrm{GL}_s(A_1)$. Nilpotence of $\mathfrak{m}$ shows that the truncated monomials $\prod_{j=1}^s x_j^{\alpha_j}$ ($0 \le \alpha_j < p$) span $A_1$ over $B$, while induction on total degree using the invertibility of $J$ proves their $B$-linear independence. Therefore $\dim_k A_1 = p^s \cdot \dim_k B = p^{s + r_0}$.
+
+Finally, the descending chain $\mathfrak{m}^j$ gives $\mathfrak{m}^{p^r} = 0$, so $Q := \id_{A_1} - P_0$ satisfies $Q^{*p^r} = 0$ in the characteristic-$p$ convolution ring $\End_k(A_1)$; by the freshman's dream, $\id_{A_1}^{*p^r} = (1 + Q)^{*p^r} = 1 + Q^{*p^r} = 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:field-reduced}]
+\emph{(1) Field case:} After faithfully flat base change to $K = \overline{k}$, the Artinian algebra $A$ splits as $\prod_{M \in \operatorname{MaxSpec}(A)} A/M^N$, where the finite group $G = \operatorname{AlgHom}_K(A, K)$ of order $d = |G|$ acts transitively on $\operatorname{MaxSpec}(A)$ via left translation $\tau_g = (\id_A \otimes g) \circ \Delta$. Thus all factors are isomorphic to the local neutral component $A_1 := A / I_0^N$ ($I_0 = \Ker \varepsilon$), giving $n = d \cdot \dim_K A_1$. Using the idempotent projecting onto $A_1$, one shows $I_0^N = I_0^{2N}$ is a Hopf ideal, and $P_d$ factors through $A \to A_1$, so if $A_1$ is killed by $m$ then $A$ is killed by $d m$. If $\mathfrak{m}_1 = 0$, then $m = 1$, $d = n$, and $A$ is killed by $n$. If $\mathfrak{m}_1 \ne 0$, Lemma~\ref{lem:trace} forces $\operatorname{char}(K) = p > 0$, and Proposition~\ref{prop:local-prime-pow} shows $\dim_K A_1 = p^r$ and $A_1$ is killed by $p^r$; hence $A$ is killed by $d p^r = n$.
+
+\emph{(2) Reduced base case:} By Zariski-local detection at maximal ideals $\mathfrak{m} \subset R$, we pass to the localization $S = R_{\mathfrak{m}}$, which remains reduced, and $B = S \otimes_R A$, which is free of rank $n$ over $S$. For every prime ideal $\mathfrak{q} \subset S$, specializing the matrix entries of $P_n - P_0$ along $S \to \operatorname{Frac}(S/\mathfrak{q})$ yields $0$ by part~(1). Every entry therefore lies in $\operatorname{nil}(S) = (0)$, so $B$ is killed by $n$.
+\end{proof}
+
+\section{Composition Reduction and Proof of Theorem~\ref{thm:main}}
+
+Let $R$ be any commutative ring and $A$ a commutative Hopf algebra over $R$. Since postcomposition by an $R$-algebra homomorphism $\psi \colon A \to A$ defines a monoid homomorphism on $\End_{R\text{-}\mathrm{Alg}}(A)$ under convolution, applying it to $\psi = P_a$ and $\id_A^{*b}$ gives $P_a \circ P_b = P_{ab}$. Consequently, the $R$-linear defect operators $D_a := P_a - P_0 \in \End_R(A)$ satisfy $D_a \circ D_b = D_{ab}$.
+
+\begin{lemma}[Nilpotent base error]\label{lem:nilp}
+Let $M, c \in \mathbb{N}$ and let $J \subset R$ be an ideal with $J^c = 0$. If $D_M(A) \subseteq J A$, then $A$ is killed by $M^c$.
+\end{lemma}
+
+\begin{proof}
+By induction on $k \ge 0$, $D_{M^k}(A) \subseteq J^k A$: the base $k = 0$ is $J^0 A = A$, and for $k+1$, $D_{M^{k+1}}(x) = D_M(D_{M^k}(x)) \in D_M(J^k A) = J^k D_M(A) \subseteq J^{k+1} A$. Setting $k = c$ gives $D_{M^c}(A) \subseteq J^c A = 0$, so $P_{M^c} = P_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollaries~\ref{cor:nonzero}--\ref{cor:primes}]
+Fix $n \in \mathbb{N}^+$ and $M := n^{n+1}$ (or even $M = n$ via Theorem~\ref{thm:field-reduced}(1)). On the universal rank-$n$ Hopf algebra $A_0 = \mathrm{TableAlg}(t_{\mathrm{univ}})$ over $B_n$ with basis $b_0$, let $q_{i,j} \in B_n$ be the matrix entries of $D_M$. For every field $K$ and ring homomorphism $f \colon B_n \to K$, the specialized algebra $\mathrm{TableAlg}(f \circ t_{\mathrm{univ}})$ is killed by $M$, so $f(q_{i,j}) = 0$. Testing against $\operatorname{Frac}(B_n/\mathfrak{p})$ for all primes $\mathfrak{p}$ shows that the finitely generated ideal $J := (q_{i,j}) \subset B_n$ lies in $\operatorname{nil}(B_n)$, hence $J^c = 0$ for some $c \in \mathbb{N}$. By Lemma~\ref{lem:nilp}, $A_0$ is killed by $M^c$ and hence by $M^{c+1} = n^{(n+1)(c+1)}$.
+
+Setting $k := (n+1)(c+1) \in \mathbb{N}^+$, specialization from $B_n$ kills every free rank-$n$ Hopf algebra, and Zariski-local descent at maximal ideals kills every finite locally free rank-$n$ Hopf algebra over every commutative ring $R$. This proves Theorem~\ref{thm:main}. Corollary~\ref{cor:nonzero} is immediate. For Corollary~\ref{cor:primes}, let $a = \operatorname{opt}(n)$. Testing on $\mu_n = \Spec \mathbb{Q}[\mathbb{Z}/n]$ gives $n \mid a$, while closedness of universal killing exponents under $\gcd$ and minimality of $a$ give $a \mid n^k$; thus $p \mid a \iff p \mid n$.
+\end{proof}
+
+\section{Deligne's Theorem and Exact Small Ranks}
+
+\begin{proof}[Proof of Theorem~\ref{thm:deligne-small}]
+\emph{(1) Deligne's theorem:} By Zariski-local descent at maximal ideals (preserving cocommutativity under base change $S \otimes_R A$), assume $A$ is a free cocommutative commutative Hopf algebra of rank $n$ over a commutative ring $R$ with basis $b_0, \dots, b_{n-1}$. Because $A$ is cocommutative, the convolution ring $C := \End_R(A)$ is a commutative ring, and the double convolution ring $E := \Hom_R(A, C)$ is a commutative ring and a free $C$-module of rank $n$ (via $F \mapsto (F(b_0), \dots, F(b_{n-1}))$). Define the shear map $\Psi \colon E \to E$ and its inverse $\Psi^{-1}$ by
+\[
+  (\Psi F)(x)(y) \;=\; \sum_{(y)} F(x y_{(1)})(y_{(2)}), \qquad
+  (\Psi^{-1} F)(x)(y) \;=\; \sum_{(y)} F(x S(y_{(1)}))(y_{(2)}).
+\]
+Using coassociativity and the antipode axioms, $\Psi \circ \Psi^{-1} = \id_E = \Psi^{-1} \circ \Psi$; using cocommutativity (which makes $(\Delta \otimes \Delta) \circ \Delta$ invariant under swapping the two middle tensor factors), $\Psi$ is a $C$-linear ring automorphism of $E$. Now define $\beta, \beta^{-1} \in E$ by $\beta(x)(y) = \varepsilon(y) x$ and $\beta^{-1}(x)(y) = \varepsilon(y) S(x)$, so $\beta \beta^{-1} = 1_E$. A direct check with the right counit axiom yields
+\[
+  \Psi(\beta) \;=\; u \cdot \beta, \qquad u := \id_A \in C.
+\]
+Hence the left-multiplication operator $L_\beta \in \End_C(E)$ satisfies $\Psi L_\beta \Psi^{-1} = u \cdot L_\beta$. Taking the $C$-linear determinant on the free rank-$n$ $C$-module $E$ gives $\detop_C(L_\beta) = u^n \detop_C(L_\beta)$; since $L_\beta L_{\beta^{-1}} = 1$, $\detop_C(L_\beta) \in C^\times$ cancels, leaving $u^n = 1$ in $C$, i.e., $P_n = P_0$.
+
+\emph{(2) Exact ranks $1$ and $2$:} For $n = 1$, a free rank-$1$ Hopf algebra satisfies $A = R \cdot 1$, so $P_1 = P_0$ and $\operatorname{opt}(1) = 1$. For $n = 2$, over any local ring $S$, the augmentation ideal $K = \Ker(\varepsilon)$ splits off as $B \cong S \oplus K$, so $K$ is finitely generated projective of rank $1$ over a local ring, hence free with generator $x \in K$. Expanding $\Delta(x) = c_{00}(1 \otimes 1) + c_{01}(1 \otimes x) + c_{10}(x \otimes 1) + c_{11}(x \otimes x)$ in the basis $\{1, x\}$, the left and right counit axioms force $c_{00} = 0$ and $c_{01} = c_{10} = 1$, so $\Delta(x) = 1 \otimes x + x \otimes 1 + c_{11}(x \otimes x)$ is automatically symmetric. Thus every rank-$2$ Hopf algebra over a local ring is cocommutative, hence killed by $2$ by part~(1). Zariski-local descent gives $\operatorname{opt}(2) \le 2$, while $\mu_2$ forces $2 \mid \operatorname{opt}(2)$, whence $\operatorname{opt}(2) = 2$.
+\end{proof}
+
+\section{Formal Verification in Lean 4 and Attribution}
+
+The complete proofs of all eight theorems have been formalized and machine-checked in Lean~4 (\path{leanprover/lean4:v4.33.1}, Mathlib commit \path{0df444a360eaa60ab8c11dca51a86af692955474}). The definitions \texttt{IsKilledBy} and \texttt{IsUniversalKillingExponent} in \path{SgaExponent/Obstruction.lean} match byte-for-byte those in DeepMind's \path{FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean} (SHA-256 \path{02a2dcb32b875519}\allowbreak\path{8749bf00687ecd1a}\allowbreak\path{4376434b1faf0d2b}\allowbreak\path{09cff4bb2ec87baa}).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{4.3cm}p{6.8cm}r@{}}
+\toprule
+Module & Role & Lines \\
+\midrule
+\path{SgaExponent/Obstruction.lean} & Sealed definitions (\texttt{IsKilledBy}, \texttt{IsUniversalKillingExponent}) & 42 \\
+\path{SgaExponent/Defs.lean} & Universal framed Hopf ring $B_n$ and specialization & 80 \\
+\path{SgaExponent/Models.lean} & Non-vacuity ($\mu_n$, rank-$4$ witness from Mathlib) & 128 \\
+\path{SgaExponent/Bridge.lean} & Hopf algebra structure on \texttt{TableAlg} and framing bridge & 524 \\
+\path{SgaExponent/Functoriality.lean} & Power matrix functoriality and projective descent & 230 \\
+\path{SgaExponent/FieldPower.lean} & Trace-commutator bound, Frobenius kernel/Jacobian, Thm.~\ref{thm:field-reduced}(1) & 1,710 \\
+\path{SgaExponent/MainTheorem.lean} & Thm.~\ref{thm:main}, Cors.~\ref{cor:nonzero}--\ref{cor:primes}, Thm.~\ref{thm:field-reduced}(2) & 275 \\
+\path{SgaExponent/Deligne.lean} & Deligne's theorem and exact ranks $1, 2$ (Thm.~\ref{thm:deligne-small}) & 1,220 \\
+\bottomrule
+\end{tabular}
+\caption{Structure of the certified Lean~4 project (\texttt{lake build}: 8,716 jobs, 0 errors, 0 warnings; 74/74 \texttt{\#print axioms} checks strictly within \texttt{\{propext, Classical.choice, Quot.sound\}}).}
+\end{table}
+
+\subsection*{Attribution}
+Infrastructure lemmas for base change and neutral-component decomposition in \path{Functoriality.lean} and \path{FieldPower.lean} are adapted under the Apache~2.0 license from Guillaume Baud and the Left to Solve contributors (\path{lefttosolve2/open-math-agents}, PR~\#4358, which formalized the field case \path{killed_by_rank.variants.field}); full license and notice files are preserved alongside the code.
+
+\begin{thebibliography}{9}
+\bibitem{SGA3}
+M.~Demazure and A.~Grothendieck, \emph{Sch\'emas en groupes (SGA~3)}, re-edition by P.~Gille and P.~Polo, Exp.~VIIA and Exp.~VIII.
+
+\bibitem{TateOort1970}
+J.~Tate and F.~Oort, \emph{Group schemes of prime order}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ (4) \textbf{3} (1970), 1--21.
+
+\bibitem{MurtyZong2016}
+V.~K.~Murty and Y.~Zong, \emph{Group schemes of square free order}, arXiv:1609.02988 (2016).
+
+\bibitem{Torti2024}
+E.~Torti, \emph{Lagrange's theorem for a family of finite flat group schemes over local Artin rings}, arXiv:2411.12129 (2024).
+
+\bibitem{Torti2026}
+E.~Torti, \emph{Order vs exponent for finite flat group schemes}, Polynesian J.\ Math.\ \textbf{4} (2026), no.~6.
+
+\bibitem{Mathew2026}
+A.~Mathew, \emph{A finite free group scheme of rank four that is not killed by four}, Mathlib \path{Counterexamples/GrothendieckPower.lean} (2026).
+
+\bibitem{GrothendieckRankP2}
+\path{j2d9w5xtjn-png/GrothendieckRankP2}, Lean~4 formalization of rank-$p^2$ counterexamples to Grothendieck's question (2026).
+
+\bibitem{FormalConjectures}
+Google DeepMind, \emph{Formal Conjectures}, \path{FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean} (2026).
+\end{thebibliography}
+
+\end{document}
