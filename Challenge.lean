@@ -20,10 +20,31 @@ public import Mathlib
 /-!
 # Audit Surface (`Challenge.lean`) — Universal Killing Exponents for Finite Locally Free Group Schemes
 
-Statements copied verbatim from `google-deepmind/formal-conjectures`
+Statements for `killed_by_rank.variants.{field, reduced_base, commutative}` are copied verbatim
+from `google-deepmind/formal-conjectures`
 (`FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean`), together with five
-unconditional `optimal_exponent` structural theorems. Every theorem here is proved without `sorry`
-or custom axioms in `Solution.lean`.
+unconditional `optimal_exponent` structural theorems.
+
+## Universe Scope and Mathematical Context
+
+- The three `killed_by_rank.variants.*` theorems are universe-polymorphic (`Type*`, i.e.,
+  arbitrary Lean universes `Type u`, `Type v`).
+- Following `google-deepmind/formal-conjectures`, the five `optimal_exponent.variants.*`
+  theorems instantiate `IsUniversalKillingExponent.{0, 0}` and therefore directly certify
+  universal killing exponents over commutative base rings `R : Type 0` and commutative Hopf
+  algebras `A : Type 0`. Mathematically, any universal killing exponent verified on the universal
+  framed Hopf ring `FramedRing n : Type 0` transfers to arbitrary Lean universes by Zariski
+  localization at prime ideals and specialization along `FramedRing n →+* R_p` (while
+  `μₙ = Spec ℚ[ℤ/n]` already lives in `Type 0` and forces `n ∣ m` in every universe); this
+  cross-universe transfer is explained in `README.md` and `paper/PAPER_NOTE.pdf` and is not
+  separately listed among the comparator-checked declarations below.
+- In the mathematical literature, Murty and Zong (2016) proved that every finite locally free
+  group scheme of square-free rank `n` is killed by `n`, which together with `μₙ` gives
+  `opt(n) = n` for every square-free `n`. Here we directly formalize the exact closed forms for
+  `n = 1, 2`; determining the general formula for `opt(n)` across non-square-free ranks (such as
+  rank `4`, where `8 ∣ opt(4)`) remains open.
+- Every theorem below uses a deliberate `sorry` placeholder as the Palomar audit surface;
+  complete, `sorry`-free proofs using only standard axioms are supplied in `Solution.lean`.
 -/
 
 @[expose] public section
@@ -40,25 +61,28 @@ def IsKilledBy (R : Type u) [CommRing R] (A : Type v) [CommRing A] [HopfAlgebra 
     (m : ℕ) : Prop :=
   toConv (AlgHom.id R A) ^ m = 1
 
-/-- A positive integer `m` is a universal killing exponent in rank `n` if every finite locally
-free group scheme of rank `n`, over every commutative ring, is killed by `m`.
+/-- A positive integer `m` is a universal killing exponent in rank `n` at universe levels
+`(u, v)` if every finite locally free group scheme of rank `n`, over every commutative ring
+`R : Type u` with coordinate Hopf algebra `A : Type v`, is killed by `m`.
 
 The hypotheses that `A` is finite and projective over `R`, with constant `rankAtStalk` equal to
-`n`, express that the group scheme is finite locally free of rank `n`. -/
+`n`, express that the group scheme is finite locally free of rank `n`. The five
+`optimal_exponent.variants.*` theorems below instantiate this predicate at `.{0, 0}` (`Type 0`),
+matching `google-deepmind/formal-conjectures`. -/
 def IsUniversalKillingExponent (n m : ℕ+) : Prop :=
   ∀ (R : Type u) [CommRing R] (A : Type v) [CommRing A] [HopfAlgebra R A]
     [Module.Finite R A] [Module.Projective R A],
     Module.rankAtStalk (R := R) A = (fun _ ↦ (n : ℕ)) → IsKilledBy R A m
 
-/-- Over a field the answer is affirmative: a finite group scheme of rank `n` over a field is
-killed by `n`. This is [SGA 3], Exp. VIIA, Prop. 8.5. -/
+/-- Over a field in any Lean universe, every finite group scheme of rank `n` is killed by `n`.
+This is [SGA 3], Exp. VIIA, Prop. 8.5. -/
 theorem killed_by_rank.variants.field (n : ℕ+) (k : Type*) [Field k] (A : Type*) [CommRing A]
     [HopfAlgebra k A] [Module.Finite k A] (hn : Module.finrank k A = (n : ℕ)) :
     IsKilledBy k A n := by
   sorry
 
-/-- Over a reduced base ring the answer is affirmative: every finite locally free group scheme of
-rank `n` over a reduced commutative ring is killed by `n`. This is [SGA 3], Exp. VIIA, Cor. 8.5.2. -/
+/-- Over a reduced base ring in any Lean universe, every finite locally free group scheme of
+rank `n` is killed by `n`. This is [SGA 3], Exp. VIIA, Cor. 8.5.2. -/
 theorem killed_by_rank.variants.reduced_base (n : ℕ+) (R : Type*) [CommRing R] [IsReduced R]
     (A : Type*) [CommRing A] [HopfAlgebra R A] [Module.Finite R A] [Module.Projective R A]
     (hn : Module.rankAtStalk (R := R) A = fun _ ↦ (n : ℕ)) :
@@ -66,7 +90,8 @@ theorem killed_by_rank.variants.reduced_base (n : ℕ+) (R : Type*) [CommRing R]
   sorry
 
 /-- Deligne's theorem: a finite locally free commutative group scheme of rank `n` over any
-commutative ring is killed by `n`. See [SGA 3], Exp. VIIA, Rem. 8.5.3 and [TO70], p. 4. -/
+commutative ring (in any Lean universe) is killed by `n`. See [SGA 3], Exp. VIIA, Rem. 8.5.3
+and [TO70], p. 4. -/
 theorem killed_by_rank.variants.commutative (n : ℕ+) (R : Type*) [CommRing R] (A : Type*)
     [CommRing A] [HopfAlgebra R A] [Coalgebra.IsCocomm R A] [Module.Finite R A]
     [Module.Projective R A]
@@ -75,27 +100,32 @@ theorem killed_by_rank.variants.commutative (n : ℕ+) (R : Type*) [CommRing R] 
   sorry
 
 /-- For every rank `n ≥ 1`, there exists `k ≥ 1` such that `n ^ k` is a universal killing
-exponent in rank `n`. -/
+exponent in rank `n` over `Type 0` base rings and Hopf algebras
+(`IsUniversalKillingExponent.{0, 0}`). -/
 theorem optimal_exponent.variants.exists_power (n : ℕ+) :
     ∃ k : ℕ+, IsUniversalKillingExponent.{0, 0} n (n ^ (k : ℕ)) := by
   sorry
 
-/-- In every rank `n ≥ 1`, the optimal universal killing exponent is nonzero. -/
+/-- In every rank `n ≥ 1`, the least universal killing exponent over `Type 0` base rings and
+Hopf algebras (`IsUniversalKillingExponent.{0, 0}`) is nonzero. -/
 theorem optimal_exponent.variants.ne_zero (n : ℕ+) :
     sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} n m} : Set ℕ) ≠ 0 := by
   sorry
 
-/-- A prime `p` divides the optimal universal killing exponent in rank `n` iff `p ∣ n`. -/
+/-- A prime `p` divides the least universal killing exponent in rank `n` over `Type 0`
+(`IsUniversalKillingExponent.{0, 0}`) iff `p ∣ n`. -/
 theorem optimal_exponent.variants.prime_dvd_iff (n : ℕ+) (p : ℕ) (hp : p.Prime) :
     p ∣ sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} n m} : Set ℕ) ↔ p ∣ (n : ℕ) := by
   sorry
 
-/-- In rank `1`, the optimal universal killing exponent is `1`. -/
+/-- In rank `1`, the least universal killing exponent over `Type 0`
+(`IsUniversalKillingExponent.{0, 0}`) is `1`. -/
 theorem optimal_exponent.variants.one :
     sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 1 m} : Set ℕ) = 1 := by
   sorry
 
-/-- In rank `2`, the optimal universal killing exponent is `2`. -/
+/-- In rank `2`, the least universal killing exponent over `Type 0`
+(`IsUniversalKillingExponent.{0, 0}`) is `2`. -/
 theorem optimal_exponent.variants.two :
     sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 2 m} : Set ℕ) = 2 := by
   sorry
