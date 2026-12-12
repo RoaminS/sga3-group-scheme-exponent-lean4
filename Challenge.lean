@@ -162,4 +162,19 @@ theorem optimal_exponent.variants.nine_upper :
     IsUniversalKillingExponent.{0, 0} 9 27 := by
   sorry
 
+/-- Uniform exponent for every prime-square rank. -/
+theorem optimal_exponent.variants.prime_square (p : ℕ+) (hp : Nat.Prime p) :
+    IsUniversalKillingExponent.{0, 0} (p^2) (p^3) := by
+  sorry
+
+/-- Uniform exponent for rank p^(r+1), including r = 0. -/
+theorem optimal_exponent.variants.prime_power (p : ℕ+) (hp : Nat.Prime p) (r : ℕ) :
+    IsUniversalKillingExponent.{0, 0} (p^(r+1)) (p^(3*r+1)) := by
+  sorry
+
+/-- A pure power of the rank with a logarithmic exponent. -/
+theorem optimal_exponent.variants.log_bound (n : ℕ+) :
+    IsUniversalKillingExponent.{0, 0} n (n ^ (2 * Nat.clog 2 (n : ℕ))) := by
+  sorry
+
 end FiniteLocallyFreeGroupSchemeExponent

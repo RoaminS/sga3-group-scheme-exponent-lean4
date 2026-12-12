@@ -15,7 +15,10 @@
     "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.explicit_bound",
     "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.prime",
     "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.eight_upper",
-    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.nine_upper"
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.nine_upper",
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.prime_square",
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.prime_power",
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.log_bound"
   ],
   "definition_names": [],
   "permitted_axioms": [
