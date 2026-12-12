@@ -9,7 +9,9 @@
     "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.ne_zero",
     "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.prime_dvd_iff",
     "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.one",
-    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.two"
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.two",
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.three",
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.four"
   ],
   "definition_names": [],
   "permitted_axioms": [

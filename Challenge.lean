@@ -1,5 +1,11 @@
+module
+
+public import Mathlib
+
+@[expose] public section
+
 /-
-Copyright 2026 The Formal Conjectures Authors and Romain Santoli.
+Copyright 2026 The Formal Conjectures Authors and Romain Kocupyr.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -13,24 +19,20 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-module
-
-public import Mathlib
-
 /-!
 # Audit Surface (`Challenge.lean`) — Universal Killing Exponents for Finite Locally Free Group Schemes
 
 Statements for `killed_by_rank.variants.{field, reduced_base, commutative}` are copied verbatim
 from `google-deepmind/formal-conjectures`
-(`FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean`), together with five
+(`FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean`), together with seven
 unconditional `optimal_exponent` structural theorems.
 
 ## Universe Scope and Mathematical Context
 
 - The three `killed_by_rank.variants.*` theorems are universe-polymorphic (`Type*`, i.e.,
   arbitrary Lean universes `Type u`, `Type v`).
-- Following `google-deepmind/formal-conjectures`, the five `optimal_exponent.variants.*`
-  theorems instantiate `IsUniversalKillingExponent.{0, 0}` and therefore directly certify
+- Following `google-deepmind/formal-conjectures`, the seven `optimal_exponent.variants.*`
+  statements instantiate `IsUniversalKillingExponent.{0, 0}` and therefore directly certify
   universal killing exponents over commutative base rings `R : Type 0` and commutative Hopf
   algebras `A : Type 0`. Mathematically, any universal killing exponent verified on the universal
   framed Hopf ring `FramedRing n : Type 0` transfers to arbitrary Lean universes by Zariski
@@ -40,14 +42,10 @@ unconditional `optimal_exponent` structural theorems.
   separately listed among the comparator-checked declarations below.
 - In the mathematical literature, Murty and Zong (2016) proved that every finite locally free
   group scheme of square-free rank `n` is killed by `n`, which together with `μₙ` gives
-  `opt(n) = n` for every square-free `n`. Here we directly formalize the exact closed forms for
-  `n = 1, 2`; determining the general formula for `opt(n)` across non-square-free ranks (such as
-  rank `4`, where `8 ∣ opt(4)`) remains open.
-- Every theorem below uses a deliberate `sorry` placeholder as the Palomar audit surface;
-  complete, `sorry`-free proofs using only standard axioms are supplied in `Solution.lean`.
+  `opt(n) = n` for every square-free `n`. The small-rank targets below are
+  `opt(1)=1`, `opt(2)=2`, `opt(3)=3` and `opt(4)=8`.
+- Every theorem below uses a deliberate `sorry` placeholder for comparison with `Solution.lean`.
 -/
-
-@[expose] public section
 
 namespace FiniteLocallyFreeGroupSchemeExponent
 
@@ -66,7 +64,7 @@ def IsKilledBy (R : Type u) [CommRing R] (A : Type v) [CommRing A] [HopfAlgebra 
 `R : Type u` with coordinate Hopf algebra `A : Type v`, is killed by `m`.
 
 The hypotheses that `A` is finite and projective over `R`, with constant `rankAtStalk` equal to
-`n`, express that the group scheme is finite locally free of rank `n`. The five
+`n`, express that the group scheme is finite locally free of rank `n`. The seven
 `optimal_exponent.variants.*` theorems below instantiate this predicate at `.{0, 0}` (`Type 0`),
 matching `google-deepmind/formal-conjectures`. -/
 def IsUniversalKillingExponent (n m : ℕ+) : Prop :=
@@ -128,6 +126,18 @@ theorem optimal_exponent.variants.one :
 (`IsUniversalKillingExponent.{0, 0}`) is `2`. -/
 theorem optimal_exponent.variants.two :
     sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 2 m} : Set ℕ) = 2 := by
+  sorry
+
+/-- In rank `3`, the least universal killing exponent over `Type 0`
+(`IsUniversalKillingExponent.{0, 0}`) is `3`. -/
+theorem optimal_exponent.variants.three :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 3 m} : Set ℕ) = 3 := by
+  sorry
+
+/-- In rank `4`, the least universal killing exponent over `Type 0`
+(`IsUniversalKillingExponent.{0, 0}`) is `8`. -/
+theorem optimal_exponent.variants.four :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 4 m} : Set ℕ) = 8 := by
   sorry
 
 end FiniteLocallyFreeGroupSchemeExponent

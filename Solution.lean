@@ -1,5 +1,11 @@
+module
+
+public import SgaExponent
+
+@[expose] public section
+
 /-
-Copyright 2026 Romain Santoli.
+Copyright 2026 Romain Kocupyr.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -13,17 +19,11 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-module
-
-public import SgaExponent
-
 /-!
 # Proof Surface (`Solution.lean`) — Universal Killing Exponents for Finite Locally Free Group Schemes
 
-Supplies complete, kernel-checked proofs for all eight declarations in `Challenge.lean`.
+Collects the proofs corresponding to the declarations in `Challenge.lean`.
 -/
-
-@[expose] public section
 
 namespace FiniteLocallyFreeGroupSchemeExponent
 
@@ -64,5 +64,13 @@ theorem optimal_exponent.variants.one :
 theorem optimal_exponent.variants.two :
     sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 2 m} : Set ℕ) = 2 :=
   optimal_exponent_two
+
+theorem optimal_exponent.variants.three :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 3 m} : Set ℕ) = 3 :=
+  optimal_exponent_three
+
+theorem optimal_exponent.variants.four :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 4 m} : Set ℕ) = 8 :=
+  optimal_exponent_four
 
 end FiniteLocallyFreeGroupSchemeExponent
