@@ -27,7 +27,7 @@
 \DeclareMathOperator{\Hom}{Hom}
 \DeclareMathOperator{\detop}{det}
 
-\title[Universal Killing Exponents and $\operatorname{opt}(4) = 8$]{Universal Killing Exponents, Exact Small Ranks $\operatorname{opt}(3) = 3$ and $\operatorname{opt}(4) = 8$, and Prime Support for Finite Locally Free Group Schemes}
+\title[Universal Killing Exponents: $\operatorname{opt}(4) = 8$, $\operatorname{opt}(p) = p$, $F(n) = n!\,n^n$]{Universal Killing Exponents for Finite Locally Free Group Schemes: $\operatorname{opt}(4) = 8$, Prime Ranks $\operatorname{opt}(p) = p$, Explicit Bound $n!\,n^n$, and Ranks $8, 9$}
 
 \author{Romain Kocupyr}
 \date{December 12, 2026}
@@ -35,15 +35,16 @@
 \begin{document}
 
 \begin{abstract}
-Grothendieck asked in SGA~3 whether every finite locally free group scheme $G$ of rank $n$ over an arbitrary commutative ring $R$ is killed by $n$. While this holds for commutative group schemes (Deligne), over fields or reduced bases (SGA~3), and for every square-free rank $n$ (Murty--Zong, giving $\operatorname{opt}(n) = n$ for all square-free $n$), rank-$4$ non-commutative counterexamples over $\mathbb{Z}[a,b]/(a^3,b^3,2-a^2b)$ of exact order $8$ (Mathew, \texttt{arXiv:2609.00110}; Mathlib's \texttt{Counterexamples.GrothendieckPower}) rule out $n$ itself as a universal exponent in general, leaving open the exact optimal universal killing exponent $\operatorname{opt}(n)$ across non-square-free ranks.
+Grothendieck asked in SGA~3 whether every finite locally free group scheme $G$ of rank $n$ over an arbitrary commutative ring $R$ is killed by $n$. While this holds for commutative group schemes (Deligne), over fields or reduced bases (SGA~3), and for every square-free rank $n$ (Murty--Zong, giving $\operatorname{opt}(n) = n$ for all square-free $n$), rank-$4$ non-commutative counterexamples over $\mathbb{Z}[a,b]/(a^3,b^3,2-a^2b)$ of exact order $8$ (Mathew, \texttt{arXiv:2609.00110}; Mathlib's \texttt{Counterexamples.GrothendieckPower}) rule out $n$ itself as a universal exponent in general, leaving open the optimal universal killing exponent $\operatorname{opt}(n)$ across non-square-free ranks.
 
-We present a self-contained Lean~4 formalization (pinned on branch \texttt{palomar-v4.36} to Lean~\texttt{v4.36.0} and Mathlib~\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}, with \texttt{lake comparator} verification of all ten declarations in \texttt{Solution.lean} under strictly \texttt{\{propext, Classical.choice, Quot.sound\}} and zero \texttt{sorry} across all proof modules, outside the ten deliberate placeholders in \texttt{Challenge.lean}) establishing ten unconditional theorems:
+We present a self-contained Lean~4 formalization (pinned on branch \texttt{palomar-v4.36} to Lean~\texttt{v4.36.0} and Mathlib~\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}, with \texttt{lake comparator} verification of all fourteen declarations in \texttt{Solution.lean} under strictly \texttt{\{propext, Classical.choice, Quot.sound\}} and zero \texttt{sorry} across all proof modules, outside the fourteen deliberate placeholders in \texttt{Challenge.lean}) establishing fourteen unconditional theorems:
 \begin{enumerate}
   \item Every finite locally free group scheme of rank $n$ over a field (SGA~3, Exp.~VIIA, Prop.~8.5), over any reduced commutative ring (SGA~3, Exp.~VIIA, Cor.~8.5.2), or that is commutative over any commutative ring (Deligne's theorem) is killed by $n$ (all three universe-polymorphic in Lean).
-  \item Within the \texttt{Type 0} scope matching \texttt{google-deepmind/formal-conjectures} (\texttt{IsUniversalKillingExponent.\{0, 0\}}), for every $n \ge 1$ there exists $k \ge 1$ such that $n^k$ is a universal killing exponent in rank $n$; consequently $\operatorname{opt}(n) \ne 0$, and a prime $p$ divides $\operatorname{opt}(n)$ if and only if $p$ divides $n$.
-  \item Direct Lean certification of the exact values $\operatorname{opt}(1) = 1$, $\operatorname{opt}(2) = 2$, $\operatorname{opt}(3) = 3$, and the sharp rank-$4$ theorem $\operatorname{opt}(4) = 8$.
+  \item Within the \texttt{Type 0} scope matching \texttt{google-deepmind/formal-conjectures} (\texttt{IsUniversalKillingExponent.\{0, 0\}}), for every $n \ge 1$ there exists $k \ge 1$ such that $n^k$ is a universal killing exponent, and in fact the explicit exponent $F(n) = n!\,n^n$ kills every rank-$n$ group scheme; consequently $\operatorname{opt}(n) \ne 0$ and $p \mid \operatorname{opt}(n) \iff p \mid n$ for every prime $p$.
+  \item Exact closed forms $\operatorname{opt}(1) = 1$, $\operatorname{opt}(2) = 2$, $\operatorname{opt}(3) = 3$, $\operatorname{opt}(p) = p$ for every prime $p$, and the sharp rank-$4$ theorem $\operatorname{opt}(4) = 8$.
+  \item Universal upper bounds $[32] = 1$ in rank $8$ (forcing $\operatorname{opt}(8) \in \{8, 16, 32\}$) and $[27] = 1$ in rank $9$ (forcing $\operatorname{opt}(9) \in \{9, 27\}$).
 \end{enumerate}
-The universal upper bound $[8] = 1$ in rank $4$ is obtained by an elementary translation-trace argument: trace cyclicity yields $\Tr(U)(U - I) = 0$ for every translation $U$; Cayley--Hamilton, Newton's identity $2b = a^2 - \Tr(T^2)$, and $\chi(1) = 0$ yield $H := T^4 - I = (1 + \detop T)(T^2 - I)$ and $2H = 0$ without dividing by $2$; multiplicativity gives $H(x)H(y) = 0$, whence the counit ideal $J = (\varepsilon(H(x)))$ satisfies $J^2 = 0$, $H^2 = 0$, and $T^8 = (I + H)^2 = I$.
+The uniform and small-power upper bounds flow from translation-trace cyclicity $\Tr(U)(U - I) = 0$, the Cayley--Hamilton power recurrence $\sum c_i x^{ij} = 0$, and integral Newton identities proved via Leibniz differentiation of $\detop(I - XM)$.
 \end{abstract}
 
 \maketitle
@@ -56,11 +57,11 @@ A positive integer $m \in \mathbb{N}^+$ is a \emph{universal killing exponent in
 \[
   \operatorname{opt}(n) \;:=\; \inf \bigl\{\, m \in \mathbb{N}^+ \mid m \text{ is a universal killing exponent in rank } n \,\bigr\} \in \mathbb{N},
 \]
-with the convention $\inf \emptyset = 0$. In Lean~4, matching \cite{FormalConjectures}, the seven compared \texttt{optimal\_exponent.variants.*} declarations instantiate \texttt{IsUniversalKillingExponent} at universe levels \texttt{.\{0, 0\}} (quantifying over commutative rings $R$ and Hopf algebras $A$ in \texttt{Type 0}); Remark~\ref{rem:universes} explains how specialization and localization transfer these results mathematically to arbitrary Lean universes.
+with the convention $\inf \emptyset = 0$. In Lean~4, matching \cite{FormalConjectures}, the eleven compared \texttt{optimal\_exponent.variants.*} declarations instantiate \texttt{IsUniversalKillingExponent} at universe levels \texttt{.\{0, 0\}} (quantifying over commutative rings $R$ and Hopf algebras $A$ in \texttt{Type 0}); Remark~\ref{rem:universes} explains how specialization and localization transfer these results mathematically to arbitrary Lean universes.
 
 By Deligne's theorem \cite{TateOort1970}, every commutative finite locally free group scheme of rank $n$ is killed by $n$; by SGA~3, Exp.~VIIA, Prop.~8.5 and Cor.~8.5.2, the same holds over any field or reduced base ring. Murty and Zong \cite{MurtyZong2016} proved that every finite locally free group scheme of \emph{square-free} rank $n$ over any base scheme is killed by $n$; together with $\mu_n = \Spec \mathbb{Q}[\mathbb{Z}/n]$ (which forces $n \mid \operatorname{opt}(n)$), Murty--Zong establishes $\operatorname{opt}(n) = n$ in the literature for every square-free $n$, while Torti \cite{Torti2024,Torti2026} establishes additional positive cases over local Artin rings. Over non-reduced bases in non-square-free ranks, Akhil Mathew's rank-$4$ construction \cite{Mathew2026Paper} (and Mathlib's \texttt{Counterexamples.GrothendieckPower} \cite{Mathew2026Mathlib}, authored by Akhil Mathew and crediting the construction and formalization to Codex and Claude) exhibits a rank-$4$ group scheme over $\mathbb{Z}[a,b]/(a^3,b^3,2-a^2b)$ whose universal point has exact order $8$ (hence $8 \mid \operatorname{opt}(4)$), and prime-square rank-$p^2$ counterexamples were subsequently constructed \cite{GrothendieckRankP2}. These counterexamples rule out $n$ itself as a universal exponent in general.
 
-Within the documented \texttt{Type 0} scope matching \cite{FormalConjectures}, this submission resolves all three classical variant theorems from \cite{FormalConjectures} unconditionally, proves universal existence ($n^k$) and exact prime support for all $n \ge 1$, directly certifies $\operatorname{opt}(1) = 1$, $\operatorname{opt}(2) = 2$, and $\operatorname{opt}(3) = 3$, and proves the exact rank-$4$ theorem $\operatorname{opt}(4) = 8$. Determining the exact general formula for $\operatorname{opt}(n)$ across higher non-square-free ranks ($n = 8, 9, 12, \dots$) remains outside the submitted results.
+Within the documented \texttt{Type 0} scope matching \cite{FormalConjectures}, this submission resolves all three classical variant theorems from \cite{FormalConjectures} unconditionally, proves universal existence ($n^k$), an explicit uniform upper bound $F(n) = n!\,n^n$, exact prime support ($p \mid \operatorname{opt}(n) \iff p \mid n$), exact prime ranks $\operatorname{opt}(p) = p$, exact small ranks $\operatorname{opt}(1)=1$, $\operatorname{opt}(2)=2$, $\operatorname{opt}(3)=3$, $\operatorname{opt}(4)=8$, and universal upper bounds $32$ in rank $8$ and $27$ in rank $9$. Exact values of $\operatorname{opt}(8) \in \{8, 16, 32\}$, $\operatorname{opt}(9) \in \{9, 27\}$, and the general formula across non-square-free ranks remain outside the submitted results.
 
 \begin{theorem}[Existence of a universal power killing exponent]\label{thm:main}
 For every $n \in \mathbb{N}^+$, there exists $k \in \mathbb{N}^+$ such that $n^k$ is a universal killing exponent in rank $n$.
@@ -96,167 +97,102 @@ Every finite locally free group scheme of rank $4$ over any commutative ring $R$
 \]
 \end{theorem}
 
-\begin{remark}[Honest scope and remaining open problem]\label{rem:scope}
-Theorem~\ref{thm:main} obtains the general exponent $k$ non-constructively via the nilpotence index of a finitely generated ideal in the universal framed Hopf ring $B_n$. In the literature, Murty and Zong \cite{MurtyZong2016} proved $\operatorname{opt}(n) = n$ for all square-free ranks $n$ (our Lean formalization certifies $n = 1, 2, 3$ directly, while formalizing Murty--Zong for arbitrary square-free $n$ in Lean remains open). Theorem~\ref{thm:rank4} completely determines the first non-square-free rank, giving $\operatorname{opt}(4) = 8$. Determining the exact general formula for $\operatorname{opt}(n)$ across higher non-square-free ranks ($n = 8, 9, 12, \dots$) remains open.
+\begin{theorem}[Explicit universal bound, prime ranks, and ranks $8$ and $9$]\label{thm:uniform-primes}
+Within the \texttt{Type 0} universal-exponent framework (\texttt{IsUniversalKillingExponent.\{0, 0\}}):
+\begin{enumerate}
+  \item For every rank $n \in \mathbb{N}^+$, the explicit integer $F(n) := n!\, n^n$ is a universal killing exponent in rank $n$.
+  \item For every prime $p$, one has $\operatorname{opt}(p) = p$.
+  \item Every finite locally free group scheme of rank $8$ is killed by $32$ (hence $\operatorname{opt}(8) \in \{8, 16, 32\}$), and every finite locally free group scheme of rank $9$ is killed by $27$ (hence $\operatorname{opt}(9) \in \{9, 27\}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Honest scope and remaining open problems]\label{rem:scope}
+Theorem~\ref{thm:uniform-primes}(1) upgrades the non-constructive existence of Theorem~\ref{thm:main} to the explicit universal exponent $n!\, n^n$, while Theorem~\ref{thm:uniform-primes}(2) certifies $\operatorname{opt}(p) = p$ for every prime $p$ in Lean (formalizing Murty--Zong's composite square-free theorem in Lean remains open). Theorem~\ref{thm:rank4} completely determines the first non-square-free rank ($\operatorname{opt}(4) = 8$), and Theorem~\ref{thm:uniform-primes}(3) narrows the next two non-square-free ranks to $\operatorname{opt}(8) \in \{8, 16, 32\}$ and $\operatorname{opt}(9) \in \{9, 27\}$. Determining the exact values $\operatorname{opt}(8)$, $\operatorname{opt}(9)$, and the general closed form for arbitrary non-square-free ranks remains open.
 \end{remark}
 
 \begin{remark}[Lean universe scope and cross-universe transfer]\label{rem:universes}
-In our Lean~4 formalization, the three theorems in Theorems~\ref{thm:field-reduced} and~\ref{thm:deligne-small}(1) (\texttt{killed\_by\_rank.variants.\{field, reduced\_base, commutative\}}) are universe-polymorphic over arbitrary Lean universes \texttt{Type u}, \texttt{Type v}. Matching \cite{FormalConjectures}, the seven compared \texttt{optimal\_exponent.variants.*} declarations instantiate \texttt{IsUniversalKillingExponent.\{0, 0\}}, directly certifying universal exponents over base rings and Hopf algebras in \texttt{Type 0}. Mathematically, the broader conclusion over arbitrary Lean universes follows immediately from specialization from the universal framed Hopf ring $B_n = \mathrm{FramedRing}\ n$ (which lives in \texttt{Type 0}) combined with Zariski-local detection (\texttt{SgaExponent.killed\_of\_localized\_values}, universe-polymorphic); moreover, in rank $4$, the proof of $[8] = 1$ in \texttt{SgaExponent/RankFour.lean} applies directly to any free rank-$4$ Hopf algebra without passing through $B_4$. Likewise $\mu_n$ and our rank-$4$ order-$8$ witness live in \texttt{Type 0} and enforce the same lower bounds in every universe. In the submitted comparator configuration, only the \texttt{Type 0} statements matching \cite{FormalConjectures} are directly checked.
+In our Lean~4 formalization, the three theorems in Theorems~\ref{thm:field-reduced} and~\ref{thm:deligne-small}(1) (\texttt{killed\_by\_rank.variants.\{field, reduced\_base, commutative\}}) are universe-polymorphic over arbitrary Lean universes \texttt{Type u}, \texttt{Type v}. Matching \cite{FormalConjectures}, the eleven compared \texttt{optimal\_exponent.variants.*} declarations instantiate \texttt{IsUniversalKillingExponent.\{0, 0\}}, directly certifying universal exponents over base rings and Hopf algebras in \texttt{Type 0}. Mathematically, the broader conclusion over arbitrary Lean universes follows immediately from specialization from the universal framed Hopf ring $B_n = \mathrm{FramedRing}\ n$ (which lives in \texttt{Type 0}) combined with Zariski-local detection (\texttt{SgaExponent.killed\_of\_localized\_values}, universe-polymorphic), while $\mu_n$ and our rank-$4$ order-$8$ witness already live in \texttt{Type 0} and enforce the same lower bounds in every universe. In the submitted comparator configuration, only the \texttt{Type 0} statements matching \cite{FormalConjectures} are directly checked.
 \end{remark}
 
 \section{Universal Framed Hopf Algebras}
 
-Fix $n \ge 1$. Any finite free commutative Hopf algebra $A$ of rank $n$ over a commutative ring $R$, equipped with an $R$-basis $b = (b_0,\dots,b_{n-1})$, is determined by its finite tuple of structure constants $t \colon \mathrm{Slot}(n) \to R$ recording the multiplication $b_i b_j = \sum_k \mu_{i,j}^k b_k$, unit $1 = \sum_i u_i b_i$, comultiplication $\Delta(b_i) = \sum_{a,b} \delta_i^{a,b} b_a \otimes b_b$, counit $\varepsilon(b_i) = \epsilon_i$, and antipode $S(b_i) = \sum_j s_i^j b_j$.
-
-The twelve Hopf algebra axioms express themselves as a finite family of polynomial equations $r_\ell(t) = 0$ ($\ell \in \mathrm{Law}(n)$) in the variables $X_\sigma$ ($\sigma \in \mathrm{Slot}(n)$) over $\mathbb{Z}$.
-
-\begin{definition}[Universal framed Hopf ring]
-Let $I_{\mathrm{law}} \subset \mathbb{Z}[\mathrm{Slot}(n)]$ be the ideal generated by $\{r_\ell(X)\}_{\ell \in \mathrm{Law}(n)}$, and define the \emph{universal framed Hopf ring}
-\[
-  B_n \;:=\; \mathbb{Z}[\mathrm{Slot}(n)] / I_{\mathrm{law}}.
-\]
-\end{definition}
-
-Because $\mathrm{Slot}(n)$ is finite, $B_n$ is a finitely generated $\mathbb{Z}$-algebra, hence Noetherian. The tautological tuple $t_{\mathrm{univ}} \colon \mathrm{Slot}(n) \to B_n$ satisfies all twelve Hopf laws and therefore defines a finite free commutative Hopf algebra $A_0 = \mathrm{TableAlg}(t_{\mathrm{univ}})$ over $B_n$ with canonical basis $b_0$. Conversely, any framed rank-$n$ commutative Hopf algebra $(A, b)$ over a commutative ring $S$ induces a unique ring homomorphism $\varphi \colon B_n \to S$ specializing $t_{\mathrm{univ}}$ to the structure constants of $(A, b)$, and matrix entries of convolution powers $P_m$ commute with arbitrary ring homomorphisms $R \to S$.
+Fix $n \ge 1$. Any finite free commutative Hopf algebra $A$ of rank $n$ over a commutative ring $R$, equipped with an $R$-basis $b = (b_0,\dots,b_{n-1})$, is determined by its finite tuple of structure constants $t \colon \mathrm{Slot}(n) \to R$ recording multiplication, unit, comultiplication, counit, and antipode. The twelve Hopf algebra axioms express themselves as polynomial equations $r_\ell(t) = 0$ ($\ell \in \mathrm{Law}(n)$) over $\mathbb{Z}$, defining the Noetherian \emph{universal framed Hopf ring} $B_n := \mathbb{Z}[\mathrm{Slot}(n)] / (r_\ell)$ and its tautological rank-$n$ Hopf algebra $A_0 = \mathrm{TableAlg}(t_{\mathrm{univ}})$ over $B_n$. Any framed rank-$n$ Hopf algebra $(A, b)$ over $S$ receives a unique specialization $B_n \to S$, commuting with the matrix entries of convolution powers $P_m$.
 
 \section{Exact Order Over Fields and Reduced Bases}
-
-Our formalization establishes both a short trace-commutator uniform power bound $n^{n+1}$ and the sharp SGA~3 theorem that every rank-$n$ group scheme over a field or reduced ring is killed by $n$ itself.
 
 \begin{lemma}[Trace-commutator lemma]\label{lem:trace}
 Let $A$ be a finite-dimensional commutative algebra over a field $K$. If there exist a $K$-derivation $D \colon A \to A$ and an element $x \in A$ such that $D(x) \in A^\times$, then $(\dim_K A : K) = 0$.
 \end{lemma}
 
 \begin{proof}
-Set $d := D(x)^{-1} D$, which is again a $K$-derivation satisfying $d(x) = 1$, and let $L_x \colon A \to A$ be multiplication by $x$. By the Leibniz rule, $(d \circ L_x - L_x \circ d)(y) = d(xy) - x\,d(y) = y$, so taking the $K$-linear trace yields $(\dim_K A : K) = \Tr_K(\id_A) = \Tr_K(d \circ L_x) - \Tr_K(L_x \circ d) = 0$.
+Set $d := D(x)^{-1} D$ ($d(x) = 1$). Then $d \circ L_x - L_x \circ d = \id_A$, so taking $\Tr_K$ gives $(\dim_K A : K) = 0$.
 \end{proof}
 
 \begin{proposition}[Prime-power rank of local Hopf algebras over $\overline{k}$]\label{prop:local-prime-pow}
-Let $k$ be an algebraically closed field of prime characteristic $p$, and let $A_1$ be a finite-dimensional commutative Hopf algebra over $k$ whose augmentation ideal $\mathfrak{m} = \Ker(\varepsilon)$ satisfies $\mathfrak{m}^N = 0$. Then there exists $r \in \mathbb{N}$ such that $\dim_k A_1 = p^r$, and $A_1$ is killed by $p^r$.
+Let $k = \overline{k}$ have prime characteristic $p$, and let $A_1$ be a finite-dimensional local commutative Hopf algebra over $k$ with nilpotent augmentation ideal $\mathfrak{m} = \Ker(\varepsilon)$. Then $\dim_k A_1 = p^r$ for some $r \in \mathbb{N}$ and $A_1$ is killed by $p^r$.
 \end{proposition}
 
 \begin{proof}[Proof outline]
-We induct strongly on $\dim_k A_1$. If $\mathfrak{m} = 0$, then $A_1 \cong k$ has dimension $p^0 = 1$. Otherwise $\mathfrak{m} \ne 0$, and the Frobenius kernel $K := \{a \in A_1 \mid a^p = 0\}$ is a nonzero Hopf ideal, so $A_1 / K$ is a strictly smaller local Hopf algebra; by induction $\dim_k (A_1 / K) = p^{r_0}$, whence $B := \{a^p \mid a \in A_1\} \subseteq A_1$ also satisfies $\dim_k B = p^{r_0}$. Choosing lifts $x_1, \dots, x_s \in \mathfrak{m}$ of a $k$-basis of $\mathfrak{m}/\mathfrak{m}^2$, dual functionals $D_i$ vanishing on $k \cdot 1 + \mathfrak{m}^2$ with $D_i(x_j) = \delta_{ij}$, and left-invariant $k$-derivations $\delta_i := (\id_{A_1} \otimes D_i) \circ \Delta_{A_1}$, each $\delta_i$ vanishes on $B$ and the Jacobian $J_{ij} := \delta_i(x_j)$ satisfies $\varepsilon(\det J) = 1$, so $J \in \mathrm{GL}_s(A_1)$. The truncated monomials $\prod_{j=1}^s x_j^{\alpha_j}$ ($0 \le \alpha_j < p$) form a $B$-basis of $A_1$, yielding $\dim_k A_1 = p^{s + r_0}$. Finally, $\mathfrak{m}^{p^r} = 0$ forces $Q := \id_{A_1} - P_0$ to satisfy $Q^{*p^r} = 0$, so $\id_{A_1}^{*p^r} = (1 + Q)^{*p^r} = 1 + Q^{*p^r} = 1$.
+By strong induction on $\dim_k A_1$, the Frobenius kernel $K = \{a \in A_1 \mid a^p = 0\}$ is a nonzero Hopf ideal when $\mathfrak{m} \ne 0$, giving $\dim_k B = p^{r_0}$ for $B = \{a^p \mid a \in A_1\}$. Left-invariant derivations $\delta_i$ dual to lifts $x_1,\dots,x_s$ of a basis of $\mathfrak{m}/\mathfrak{m}^2$ vanish on $B$ and have invertible Jacobian $J_{ij} = \delta_i(x_j)$, proving that truncated monomials $\prod x_j^{\alpha_j}$ ($0 \le \alpha_j < p$) form a $B$-basis of $A_1$, so $\dim_k A_1 = p^{s+r_0}$. Then $\mathfrak{m}^{p^r} = 0$ forces $(\id_{A_1} - P_0)^{*p^r} = 0$, hence $\id_{A_1}^{*p^r} = 1$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:field-reduced}]
-\emph{(1) Field case:} After faithfully flat base change to $K = \overline{k}$, the Artinian algebra $A$ splits as $\prod_{M \in \operatorname{MaxSpec}(A)} A/M^N$, where $G = \operatorname{AlgHom}_K(A, K)$ of order $d = |G|$ acts transitively on $\operatorname{MaxSpec}(A)$ via left translation. All factors are isomorphic to the local neutral component $A_1 := A / I_0^N$ ($I_0 = \Ker \varepsilon$), giving $n = d \cdot \dim_K A_1$, and $P_d$ factors through $A \to A_1$. If $\mathfrak{m}_1 = 0$, then $d = n$ and $A$ is killed by $n$. If $\mathfrak{m}_1 \ne 0$, Lemma~\ref{lem:trace} forces $\operatorname{char}(K) = p > 0$, and Proposition~\ref{prop:local-prime-pow} shows $\dim_K A_1 = p^r$ and $A_1$ is killed by $p^r$; hence $A$ is killed by $d p^r = n$.
-
-\emph{(2) Reduced base case:} By Zariski-local detection at maximal ideals $\mathfrak{m} \subset R$, we pass to $S = R_{\mathfrak{m}}$, which remains reduced, and $B = S \otimes_R A$, free of rank $n$. For every prime $\mathfrak{q} \subset S$, specializing the matrix entries of $P_n - P_0$ along $S \to \operatorname{Frac}(S/\mathfrak{q})$ yields $0$ by part~(1), so every entry lies in $\operatorname{nil}(S) = (0)$.
+Over $K = \overline{k}$, $A$ splits into $d = |\Hom_{K\text{-}\mathrm{Alg}}(A, K)|$ copies of the neutral component $A_1 = A / I_0^N$, with $n = d \dim_K A_1$ and $P_d$ factoring through $A \to A_1$. Lemma~\ref{lem:trace} forces $\operatorname{char}(K) = p > 0$ when $\mathfrak{m}_1 \ne 0$, and Proposition~\ref{prop:local-prime-pow} kills $A_1$ by $p^r = \dim_K A_1$, killing $A$ by $d p^r = n$. For reduced $R$, Zariski localization to $S = R_{\mathfrak{m}}$ and specialization to $\operatorname{Frac}(S/\mathfrak{q})$ for every prime $\mathfrak{q} \subset S$ forces all matrix entries of $P_n - P_0$ into $\operatorname{nil}(S) = (0)$.
 \end{proof}
 
 \section{Composition Reduction and Proof of Theorem~\ref{thm:main}}
 
-Since postcomposition by an $R$-algebra homomorphism $\psi \colon A \to A$ is a monoid homomorphism on $\End_{R\text{-}\mathrm{Alg}}(A)$ under convolution, $P_a \circ P_b = P_{ab}$, and hence $D_a := P_a - P_0 \in \End_R(A)$ satisfies $D_a \circ D_b = D_{ab}$.
-
-\begin{lemma}[Nilpotent base error]\label{lem:nilp}
-Let $M, c \in \mathbb{N}$ and let $J \subset R$ be an ideal with $J^c = 0$. If $D_M(A) \subseteq J A$, then $A$ is killed by $M^c$.
-\end{lemma}
-
-\begin{proof}
-By induction on $k \ge 0$, $D_{M^k}(A) \subseteq J^k A$; setting $k = c$ gives $D_{M^c}(A) \subseteq J^c A = 0$, so $P_{M^c} = P_0$.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollaries~\ref{cor:nonzero}--\ref{cor:primes}]
-Fix $n \in \mathbb{N}^+$ and $M := n^{n+1}$. On the universal rank-$n$ Hopf algebra $A_0$ over $B_n$, let $q_{i,j} \in B_n$ be the matrix entries of $D_M$. Every homomorphism $B_n \to K$ to a field annihilates every $q_{i,j}$ by Theorem~\ref{thm:field-reduced}(1), so the finitely generated ideal $J := (q_{i,j}) \subset B_n$ lies in $\operatorname{nil}(B_n)$, hence $J^c = 0$ for some $c \in \mathbb{N}$. Lemma~\ref{lem:nilp} gives $P_{M^{c+1}} = P_0$ on $A_0$, and specialization plus Zariski-local descent proves Theorem~\ref{thm:main} with $k := (n+1)(c+1)$. Corollary~\ref{cor:nonzero} is immediate; for Corollary~\ref{cor:primes}, $\mu_n$ forces $n \mid \operatorname{opt}(n)$ while $\gcd$-closure and minimality give $\operatorname{opt}(n) \mid n^k$, so $p \mid \operatorname{opt}(n) \iff p \mid n$.
-\end{proof}
+Since $P_a \circ P_b = P_{ab}$, the defect operators $D_a := P_a - P_0$ satisfy $D_a \circ D_b = D_{ab}$. If $D_M(A) \subseteq J A$ with $J^c = 0$, induction gives $D_{M^c}(A) \subseteq J^c A = 0$, so $P_{M^c} = P_0$. Taking $M = n^{n+1}$ on $A_0$ over the Noetherian ring $B_n$, Theorem~\ref{thm:field-reduced}(1) forces the finitely generated matrix-entry ideal $J = (q_{i,j})$ of $D_M$ into $\operatorname{nil}(B_n)$, giving $J^c = 0$ for some $c$, hence $P_{M^{c+1}} = P_0$ on $A_0$. Specialization and Zariski descent prove Theorem~\ref{thm:main}, Corollary~\ref{cor:nonzero}, and (with $\mu_n$ and $\gcd$-closure) Corollary~\ref{cor:primes}.
 
 \section{Deligne's Theorem and Exact Ranks $1, 2, 3$}
 
 \begin{proof}[Proof of Theorem~\ref{thm:deligne-small}]
-\emph{(1) Deligne's theorem:} By Zariski-local descent at maximal ideals, assume $A$ is free and cocommutative of rank $n$ over $R$. Then $C := \End_R(A)$ is a commutative ring under convolution, and $E := \Hom_R(A, C)$ is a commutative ring and free $C$-module of rank $n$. The shear map $(\Psi F)(x)(y) = \sum_{(y)} F(x y_{(1)})(y_{(2)})$ is a $C$-linear ring automorphism of $E$ (with inverse $(\Psi^{-1} F)(x)(y) = \sum_{(y)} F(x S(y_{(1)}))(y_{(2)})$) satisfying $\Psi(\beta) = u \cdot \beta$, where $\beta(x)(y) = \varepsilon(y) x \in E^\times$ and $u = \id_A \in C$. Thus $\Psi L_\beta \Psi^{-1} = u \cdot L_\beta$ on $E$, and taking $\detop_C$ yields $\detop_C(L_\beta) = u^n \detop_C(L_\beta)$ with $\detop_C(L_\beta) \in C^\times$, so $u^n = 1$.
+\emph{(1) Deligne's theorem:} Locally $A$ is free and cocommutative of rank $n$, making $C = \End_R(A)$ and $E = \Hom_R(A, C)$ commutative rings with $E$ free of rank $n$ over $C$. The $C$-linear shear automorphism $(\Psi F)(x)(y) = \sum_{(y)} F(x y_{(1)})(y_{(2)})$ satisfies $\Psi(\beta) = u \cdot \beta$ for $\beta(x)(y) = \varepsilon(y) x \in E^\times$ and $u = \id_A \in C$; taking $\detop_C$ of $\Psi L_\beta \Psi^{-1} = u \cdot L_\beta$ gives $u^n = 1$.
 
-\emph{(2) Exact ranks $1$, $2$, and $3$:} For $n = 1$, $A = R \cdot 1$ gives $\operatorname{opt}(1) = 1$. For $n = 2$, over any local ring $S$ the augmentation ideal $K = \Ker(\varepsilon)$ is free of rank $1$ with generator $x$, and the counit axioms force $\Delta(x) = 1 \otimes x + x \otimes 1 + c_{11} (x \otimes x)$ to be symmetric, so Deligne's theorem gives $[2] = 1$ and $\mu_2$ gives $\operatorname{opt}(2) = 2$.
-
-For $n = 3$, localize at each maximal ideal $\mathfrak{m} \subset R$ so $A$ has a basis $1, x, y$ with $x, y \in \Ker(\varepsilon)$ and reduced comultiplication matrices $\bigl(\begin{smallmatrix} A & C \\ E & G \end{smallmatrix}\bigr)$ for $x$ and $\bigl(\begin{smallmatrix} B & D \\ F & H \end{smallmatrix}\bigr)$ for $y$. For either symmetry defect $z \in \{C - E, D - F\}$, explicit integer combinations of the coassociativity equations yield
-\[
-  z B \;=\; z G \;=\; z(A - D - F) \;=\; z(H - C - E) \;=\; 0.
-\]
-If $z \ne 0$, then every annihilator of $z$ lies in $\mathfrak{m}$; passing to the residue field $S/\mathfrak{m}$ gives $B = G = 0$, $A = D + F$, $H = C + E$, and four further coassociativity components force $CD = EF = DF = CE = 0$, hence $C = F = 0$ or $D = E = 0$. Up to swapping tensor factors, $\Delta(x) = x \otimes 1 + g \otimes x$ and $\Delta(y) = y \otimes 1 + g \otimes y$ for $g = 1 + Dx + Ey$. Writing $xy = px + qy$, multiplicativity of $\Delta$ gives
-\[
-  0 \;=\; gx \otimes y + gy \otimes x + (g^2 - g) \otimes (px + qy),
-\]
-forcing both $gx$ and $gy$ to be scalar multiples of the single vector $g^2 - g$. Yet the antipode identities $x + g S(x) = y + g S(y) = 0$ (with $S$ preserving $\Ker \varepsilon$) show that $gx, gy$ span the $2$-dimensional space $\Ker \varepsilon$, a contradiction. Therefore $C = E$ and $D = F$ already over the local ring $S$, so $A$ is locally cocommutative, hence cocommutative, hence killed by $3$ by part~(1). Testing on $\mu_3$ forces $3 \mid \operatorname{opt}(3)$, giving $\operatorname{opt}(3) = 3$.
+\emph{(2) Exact ranks $1, 2, 3$:} Rank $1$ is trivial; in rank $2$, counit axioms force $\Delta(x)$ to be symmetric on a local augmentation basis $\{1, x\}$. In rank $3$, localizing at a maximal ideal $\mathfrak{m}$ gives basis $\{1, x, y\}$ with reduced comultiplication matrices $\bigl(\begin{smallmatrix} A & C \\ E & G \end{smallmatrix}\bigr)$ and $\bigl(\begin{smallmatrix} B & D \\ F & H \end{smallmatrix}\bigr)$. For either symmetry defect $z \in \{C - E, D - F\}$, explicit integer coassociativity combinations give $z B = z G = z(A - D - F) = z(H - C - E) = 0$. If $z \ne 0$, passing to the residue field forces $CD = EF = DF = CE = 0$, so up to tensor swap $\Delta(x) = x \otimes 1 + g \otimes x$ and $\Delta(y) = y \otimes 1 + g \otimes y$ ($g = 1 + Dx + Ey$). Multiplicativity on $xy = px + qy$ forces $gx, gy$ to be multiples of the single vector $g^2 - g$, contradicting the antipode identities $x + g S(x) = y + g S(y) = 0$ spanning the $2$-dimensional space $\Ker \varepsilon$. Thus $A$ is locally cocommutative, hence killed by $3$ via Deligne, and $\mu_3$ gives $\operatorname{opt}(3) = 3$.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:rank4}: $\operatorname{opt}(4) = 8$}
 
-We now prove the universal upper bound $[8] = 1$ in rank $4$ over any commutative ring $R$ and verify the matching lower bound $8 \mid \operatorname{opt}(4)$.
-
-\subsection*{Step 1: Universal upper bound $[8] = 1$ in rank $4$}
-
-By Zariski-local descent at maximal ideals, it suffices to show $P_8 = P_0$ for every finite free commutative Hopf algebra $A$ of rank $4$ over a commutative ring $R$. Moreover, passing to the base change $B := A \otimes_R A$ (free of rank $4$ over $A$) and its generic $A$-point $g := \mu \colon A \otimes_R A \to A$ (which satisfies $g^{*m}(1 \otimes x) = P_m(x)$), it suffices to prove $g^{*8} = \varepsilon$ for every $R$-point $g \in \Hom_{R\text{-}\mathrm{Alg}}(A, R)$ of a free rank-$4$ commutative Hopf algebra $A$ over an arbitrary commutative ring $R$.
-
-For any $R$-point $h \in \Hom_{R\text{-}\mathrm{Alg}}(A, R)$, let $U := (\id_A \otimes h) \circ \Delta \in \End_{R\text{-}\mathrm{Alg}}(A)$ be the associated translation automorphism, so $U$ is an $R$-algebra automorphism with $\varepsilon \circ U = h$, and $T^m$ corresponds to $g^{*m}$ when $T$ is the translation for $g$.
-
 \begin{lemma}[Trace annihilation of translations]\label{lem:trans-trace}
-For any finite free commutative Hopf algebra $A$ over a commutative ring $R$ and any translation $U$ of point $h$, let $\tau := \Tr_R(U) \in R$. Then $\tau (h - \varepsilon) = 0$ and $\tau (U - I) = 0$.
+For any finite free commutative Hopf algebra $A$ of rank $n$ over a commutative ring $R$ and any translation automorphism $U = (\id_A \otimes h) \circ \Delta$ of an $R$-point $h \colon A \to R$, let $\tau := \Tr_R(U) \in R$. Then $\tau (h - \varepsilon) = 0$ and $\tau (U - I) = 0$.
 \end{lemma}
 
 \begin{proof}
-Let $L_w \in \End_R(A)$ denote multiplication by $w \in A$. Because $U$ is an $R$-algebra homomorphism, $L_{U(x)} \circ U = U \circ L_x$. Since $A$ is commutative, for all $x, y \in A$,
-\[
-  \Tr_R\bigl(L_{(U(x) - x) y} \circ U\bigr) \;=\; \Tr_R(L_y \circ U \circ L_x) - \Tr_R(L_x \circ L_y \circ U) \;=\; 0
-\]
-by cyclicity of trace. Summing over a comultiplication decomposition $\Delta(x) = \sum x_{(1)} \otimes x_{(2)}$ with $x_{(2)}$ and $y = S(x_{(1)})$, coassociativity and the antipode axioms give
-\[
-  \sum S(x_{(1)}) U(x_{(2)}) \;=\; h(x)\cdot 1_A, \qquad \sum S(x_{(1)}) x_{(2)} \;=\; \varepsilon(x)\cdot 1_A.
-\]
-By $R$-linearity of $w \mapsto \Tr_R(L_w \circ U)$, we obtain $0 = \Tr_R(L_{(h(x) - \varepsilon(x)) \cdot 1_A} \circ U) = \tau (h(x) - \varepsilon(x))$. Applying $\id_A \otimes (\tau (h - \varepsilon))$ to $\Delta(x)$ yields $\tau (U(x) - x) = 0$.
+Since $U$ is an $R$-algebra homomorphism and $A$ is commutative, $L_{(U(x) - x)y} \circ U = L_y \circ U \circ L_x - L_x \circ L_y \circ U$ has trace $0$ by cyclicity. Summing over $\Delta(x) = \sum x_{(1)} \otimes x_{(2)}$ with $x_{(2)}$ and $y = S(x_{(1)})$ yields $\sum (U(x_{(2)}) - x_{(2)}) S(x_{(1)}) = (h(x) - \varepsilon(x)) \cdot 1_A$, whence $0 = \Tr_R(L_{(h(x) - \varepsilon(x)) 1_A} \circ U) = \tau(h(x) - \varepsilon(x))$, and applying $\id_A \otimes (\tau(h - \varepsilon))$ to $\Delta$ yields $\tau(U - I) = 0$.
 \end{proof}
 
-\begin{proof}[Proof of the universal upper bound in Theorem~\ref{thm:rank4}]
-Let $T$ be the translation for $g$ on a free rank-$4$ commutative Hopf algebra $A$ over $R$, and write its characteristic polynomial as
-\[
-  \chi(t) \;=\; \detop(t I - T) \;=\; t^4 - a t^3 + b t^2 - c t + d.
-\]
-Here $a = \Tr(T)$, $d = \detop(T) \in R^\times$ (since $T$ is invertible), $c = d \Tr(T^{-1})$, and Newton's identity gives $2b = a^2 - \Tr(T^2)$ over $\mathbb{Z}$. Because $T(1_A) = 1_A$ and $\varepsilon(1_A) = 1_R$ splits $R \cdot 1_A$ off $A$, the operator $I - T$ has a zero column on a complementary framing, so $\chi(1) = 0$, i.e., $b = a + c - 1 - d$.
+\begin{proof}[Proof of Theorem~\ref{thm:rank4}]
+\emph{Universal upper bound $[8] = 1$:} By Zariski descent and passage to the generic point $\mu \colon A \otimes_R A \to A$ over $A$, it suffices to prove $g^{*8} = \varepsilon$ for any $R$-point $g$ of a free rank-$4$ Hopf algebra $A$ with translation $T$. Write $\chi(t) = \detop(tI - T) = t^4 - a t^3 + b t^2 - c t + d$, where $a = \Tr(T)$, $d = \detop(T) \in R^\times$, $c = d\Tr(T^{-1})$, $2b = a^2 - \Tr(T^2)$, and $\chi(1) = 0$ (since $T(1_A) = 1_A$ and $\varepsilon$ splits $R \cdot 1_A$). Setting $D := T^2 - I$ and $H := T^4 - I$, Lemma~\ref{lem:trans-trace} gives $a(T - I) = c(T - I) = \Tr(T^2) D = 0$, hence $2b D = 0$. Subtracting $\chi(1) I = 0$ from Cayley--Hamilton $\chi(T) = 0$ gives $H = -b D = (1 + d) D$ and $2H = 0$ without dividing by $2$. Comparing $T^4(xy)$ with $T^4(x)T^4(y)$ via multiplicativity of $T^2$ gives $d(1+d) D(x)D(y) = 0$, hence $H(x)H(y) = 0$ (multiplying by $d^{-1}(1+d)$). Applying $\varepsilon$ gives $\varepsilon(H(x))\varepsilon(H(y)) = 0$, so $H^2(x) = \sum x_{(1,1)} \varepsilon(H(x_{(1,2)}))\varepsilon(H(x_{(2)})) = 0$ and $T^8 = (I + H)^2 = I + 2H + H^2 = I$.
 
-Set $D := T^2 - I$ and $H := T^4 - I$. Lemma~\ref{lem:trans-trace} applied to $T$, $T^{-1}$ (composed with $T$), and $T^2$ yields
-\[
-  a(T - I) \;=\; c(T - I) \;=\; \Tr(T^2) D \;=\; 0.
-\]
-In particular, $a D = c D = 0$ and $2b D = (a^2 - \Tr(T^2)) D = 0$. Subtracting $\chi(1) I = 0$ from Cayley--Hamilton $\chi(T) = 0$ gives
-\[
-  H - a(T^3 - I) + b D - c(T - I) \;=\; 0,
-\]
-whence $H = -b D$. Substituting $b = a + c - 1 - d$ and using $a D = c D = 0$ and $2b D = 0$ yields
-\[
-  H \;=\; (1 + d) D, \qquad 2H \;=\; 0,
-\]
-without any division by $2$.
-
-Next, comparing $T^4(xy)$ with $T^4(x) T^4(y)$ using $T^4 = I + (1 + d) D$ and the multiplicativity $D(xy) = x D(y) + D(x) y + D(x) D(y)$ of $T^2 = I + D$ gives
-\[
-  d(1 + d)\, D(x) D(y) \;=\; 0 \qquad (\forall\, x, y \in A).
-\]
-Multiplying by $d^{-1}(1 + d)$ (using $d \in R^\times$) gives $H(x) H(y) = 0$ for all $x, y \in A$. Applying the $R$-algebra homomorphism $\varepsilon \colon A \to R$ shows that $\varepsilon(H(x))\, \varepsilon(H(y)) = 0$ for all $x, y \in A$. Since $H(x) = \sum x_{(1)}\, \varepsilon(H(x_{(2)}))$ and $H$ is $R$-linear, applying $H$ a second time gives
-\[
-  H^2(x) \;=\; \sum x_{(1,1)}\, \varepsilon(H(x_{(1,2)}))\, \varepsilon(H(x_{(2)})) \;=\; 0.
-\]
-Therefore $T^8 = (I + H)^2 = I + 2H + H^2 = I$, so $g^{*8} = \varepsilon \circ T^8 = \varepsilon$.
+\emph{Self-contained lower bound $8 \mid \operatorname{opt}(4)$:} Over $R = \mathbb{Z}[a,b]/(a^3,b^3,2-a^2b)$ (with $2b = a^2b^2 \ne 0$), define $A$ on basis $1, x, y, xy$ by $x^2 = ab x + b^2 y + ab^2 xy$, $y^2 = a^2 y$, $g = 1 + ax + by$, $k = 1 + ax - by$, $\Delta x = x \otimes 1 + g \otimes x$, $\Delta y = y \otimes 1 + k \otimes y$, $Sx = -g^{-1}x$, $Sy = -k^{-1}y$, $\varepsilon(x) = \varepsilon(y) = 0$. All $945$ scalar Hopf-law equalities are verified in \path{SgaExponent/RankFourWitness.lean} without importing \texttt{Counterexamples.*}; direct convolution gives $P_4(x) = 2b\, xy \ne 0$ and $P_8 = P_0$, forcing $8 \mid \operatorname{opt}(4)$ and hence $\operatorname{opt}(4) = 8$.
 \end{proof}
 
-\subsection*{Step 2: Self-contained lower bound $8 \mid \operatorname{opt}(4)$}
+\section{Translation Recurrences, Newton Identities, and Proof of Theorem~\ref{thm:uniform-primes}}
 
-Over the finite non-reduced ring $R = \mathbb{Z}[a,b]/(a^3, b^3, 2 - a^2 b)$ (in which $2b = a^2 b^2 \ne 0$), define the free rank-$4$ commutative Hopf algebra $A$ on basis $1, x, y, xy$ with
-\[
-  x^2 = ab\, x + b^2 y + ab^2 xy, \qquad y^2 = a^2 y, \qquad
-  g = 1 + ax + by, \qquad k = 1 + ax - by,
-\]
-\[
-  \Delta(x) = x \otimes 1 + g \otimes x, \qquad \Delta(y) = y \otimes 1 + k \otimes y, \qquad
-  S(x) = -g^{-1} x, \qquad S(y) = -k^{-1} y,
-\]
-with $\varepsilon(x) = \varepsilon(y) = 0$. All $945$ scalar equations of the twelve Hopf laws are formally verified in \path{SgaExponent/RankFourWitness.lean} (using an explicit quotient of $(\mathbb{Z}/4)[a,b]$ certifying $2b \ne 0$ without importing \texttt{Counterexamples.GrothendieckPower}). Direct convolution computation gives $P_4(x) = 2b\, xy \ne 0$ and $P_8 = P_0$, so the identity point of $A$ has exact order $8$, forcing $8 \mid \operatorname{opt}(4)$. Combining with Step~1 yields $\operatorname{opt}(4) = 8$.
+Let $A$ be free of rank $n$ over $R$, $T$ the translation for an $R$-point $g$, $x := T$ inside the commutative subalgebra generated by $T$, $M := T^{-1}$, $\detop(XI - M) = \sum_{i=0}^n c_i X^{n-i}$ ($c_0 = 1$), and $t_i := \Tr(M^i)$. By Lemma~\ref{lem:trans-trace}, $t_i(x^i - 1) = 0$ for all $i \ge 1$.
+
+\begin{proposition}[Power recurrence and explicit bound $n!\, n^n$]\label{prop:orbit-bound}
+For every $j \ge 0$, one has $\sum_{i=0}^n c_i x^{ij} = 0$. Moreover, setting $L := n!$ and $H := x^L - 1$, one has $H^n = 0$ and $n H = 0$, whence $x^{n!\, n^n} = 1$.
+\end{proposition}
+
+\begin{proof}[Proof outline]
+Cayley--Hamilton multiplied by $T^n$ gives $\sum_{i=0}^n c_i T^i = 0$. Evaluating on the $j$-th coordinate power $P_j$, composing with $\varepsilon$, and lifting back via $\Delta$ yields $\sum_{i=0}^n c_i x^{ij} = 0$ for every $j \ge 0$. By Theorem~\ref{thm:main}, $x^N = 1$ for some $N = n^k$; at $j = N - 1$, taking the trace yields $\sum_{i=0}^n c_i t_i = 0$, forcing $n H = 0$ whenever every $x^i - 1$ ($1 \le i \le n$) divides $H$. Eliminating each index $i \in \{1,\dots,n\}$ sequentially from $b + \sum_{i \in S} w_i x^{ij} = 0$ (multiplying row $j$ by $x^i$ and subtracting row $j+1$) multiplies $b$ by $x^i - 1$, yielding $H^n = 0$ for $H = x^{n!} - 1$. Since $n H = 0$, $(1 + z)^n - 1$ is divisible by $z^2$ whenever $H \mid z$; by induction $(1 + H)^{n^k} - 1$ is divisible by $H^{k+1}$, so $(1 + H)^{n^n} = 1$, i.e., $x^{n!\,n^n} = 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform-primes}]
+Part~(1) follows from Proposition~\ref{prop:orbit-bound} applied to the generic point $\mu \colon A \otimes_R A \to A$ and Zariski-local descent.
+
+For parts~(2) and~(3), set $Q(X) := \detop(I - XM) = \sum_{i=0}^n c_i X^i$, $\mathcal{A} := \operatorname{adj}(I - XM)$, and $F_i := \Tr(M^i \mathcal{A})$. Differentiating the Leibniz expansion of $\detop(I - XM)$ gives $Q' = -F_1$, while $(I - XM)\mathcal{A} = Q I$ yields $F_i = t_i Q + X F_{i+1}$; comparing degree-$k-1$ coefficients proves the integral Newton identities $k c_k + \sum_{j=1}^k t_j c_{k-j} = 0$ over $\mathbb{Z}$ (\path{SgaExponent/Newton.lean}). Also, modulo $x^i - 1$ the order of $x$ divides $\gcd(i, N)$ (for $N = n^k$), so $x^i - 1$ divides $x^{d_i} - 1$ where $d_i = \gcd(i, n)$ when $n$ is a prime power.
+
+\emph{Prime rank $n = p$:} For $0 < i < p$, $t_i(x - 1) = 0$, so Newton's identities inductively give $i!\, c_i (x - 1) = 0$. Multiplying the shifted recurrence by $a = (p - 1)!$ eliminates all $1 \le i < p$, yielding $a H = 0$ for $H = x^p - 1$; since $p H = 0$ and $\gcd((p-1)!, p) = 1$, B\'ezout gives $H = 0$, so $[p] = 1$, and $\mu_p$ gives $\operatorname{opt}(p) = p$.
+
+\emph{Ranks $8$ and $9$:} Using the integral multipliers $m_i$ such that $m_i c_i (x^{d_i} - 1) = 0$ computed from Newton's identities (with $t_4 = t_2^2 - 2 c_2(M^2)$ handling $(i,j)=(6,4)$ in rank $8$), shifting the recurrence and applying B\'ezout with $n H = 0$ yields $H^3 = 0$ and $3 H = 0$ for $H = x^9 - 1$ in rank $9$ (hence $(1+H)^3 = 1$, i.e., $x^{27} = 1$) and $H^4 = 0$, $2 H^2 = 0$, $4 H = 0$ for $H = x^8 - 1$ in rank $8$ (hence $(1+H)^4 = 1$, i.e., $x^{32} = 1$). Generic-point evaluation and Zariski descent yield $[27] = 1$ in rank $9$ and $[32] = 1$ in rank $8$; divisibility by $n$ and $\gcd$-closure restrict $\operatorname{opt}(9) \in \{9, 27\}$ and $\operatorname{opt}(8) \in \{8, 16, 32\}$.
+\end{proof}
 
 \section{Formal Verification in Lean 4 and Attribution}
 
-On branch \path{palomar-v4.36}, all ten declarations are formalized and verified under Lean~4 (\path{leanprover/lean4:v4.36.0}, full \texttt{module} system) and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The definitions \texttt{IsKilledBy} and \texttt{IsUniversalKillingExponent} in \path{Challenge.lean} and \path{SgaExponent/Obstruction.lean} match verbatim those in DeepMind's \path{FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean}. Verification on this checkout is reproduced via
-\[
-  \texttt{lake exe cache get}, \qquad \texttt{lake build}, \qquad \texttt{lake comparator --config comparator.json}.
-\]
-The audit surface \path{Challenge.lean} deliberately contains ten \texttt{sorry} placeholders; the checked proof modules (\path{Solution.lean}, \path{SgaExponent.lean}, and all eleven files under \path{SgaExponent/}) contain zero \texttt{sorry}, zero custom axioms, and build with zero errors and zero warnings (18,276 jobs), with all ten compared declarations depending strictly on \texttt{\{propext, Classical.choice, Quot.sound\}}. (In our Colab container pre-check, where \texttt{bwrap} is absent, \texttt{lake comparator} ran with \texttt{--inadvisably-no-sandbox}; full Bubblewrap-sandboxed verification is performed by Palomar's CI.) An earlier 8-theorem audit matching \texttt{formal-conjectures}'s toolchain (Lean~\texttt{v4.33.1}, Mathlib~\path{0df444a360eaa60ab8c11dca51a86af692955474}, 8,716 jobs, 74/74 \texttt{\#print axioms} checks via \path{AuditCheck.lean}) is preserved on branch \path{main} at commit \path{7b1c3d434ddeff660aeda5e86699abeb4cda510c}.
+On branch \path{palomar-v4.36}, all fourteen declarations are formalized and verified under Lean~4 (\path{leanprover/lean4:v4.36.0}, full \texttt{module} system across all 18 \texttt{.lean} files) and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. Verification is reproduced via \texttt{lake exe cache get}, \texttt{lake build}, and \texttt{lake comparator --config comparator.json}. The audit surface \path{Challenge.lean} deliberately contains fourteen \texttt{sorry} placeholders; \path{Solution.lean}, \path{SgaExponent.lean}, and all fifteen modules under \path{SgaExponent/} contain zero \texttt{sorry}, zero custom axioms, and build with zero errors and zero warnings, with all fourteen compared declarations depending strictly on \texttt{\{propext, Classical.choice, Quot.sound\}}. (In our Colab container pre-check, where \texttt{bwrap} is absent, \texttt{lake comparator} ran with \texttt{--inadvisably-no-sandbox}; full Bubblewrap-sandboxed verification is performed by Palomar's CI.) An earlier 8-theorem build matching \texttt{formal-conjectures}'s toolchain (Lean~\texttt{v4.33.1}, Mathlib~\path{0df444a360eaa60ab8c11dca51a86af692955474}) is preserved on branch \path{main} at commit \path{7b1c3d434ddeff660aeda5e86699abeb4cda510c}.
 
 \begin{table}[ht]
 \centering
@@ -265,23 +201,27 @@ The audit surface \path{Challenge.lean} deliberately contains ten \texttt{sorry}
 \toprule
 Module & Role & Lines \\
 \midrule
-\path{Challenge.lean} & Palomar audit surface (10 deliberate \texttt{sorry} placeholders) & 143 \\
-\path{Solution.lean} & Checked proof surface linking all 10 declarations & 76 \\
-\path{SgaExponent.lean} & Root module re-exporting all proof modules & 9 \\
-\path{SgaExponent/Obstruction.lean} & Sealed definitions (\texttt{IsKilledBy}, \texttt{IsUniversalKillingExponent}) & 46 \\
+\path{Challenge.lean} & Palomar audit surface (14 deliberate \texttt{sorry} placeholders) & 165 \\
+\path{Solution.lean} & Checked proof surface linking all 14 declarations & 97 \\
+\path{SgaExponent.lean} & Root module re-exporting all proof modules & 13 \\
+\path{SgaExponent/Obstruction.lean} & Sealed definitions (\texttt{IsKilledBy}, \texttt{IsUniversalKillingExponent}) & 47 \\
 \path{SgaExponent/Defs.lean} & Universal framed Hopf ring $B_n$ and structure laws & 84 \\
-\path{SgaExponent/Models.lean} & Non-vacuity and divisibility lower bound via $\mu_n$ & 118 \\
+\path{SgaExponent/Models.lean} & Non-vacuity and divisibility lower bound via $\mu_n$ & 119 \\
 \path{SgaExponent/Bridge.lean} & Hopf algebra structure on \texttt{TableAlg} and framing bridge & 527 \\
 \path{SgaExponent/Functoriality.lean} & Power matrix functoriality and projective descent & 234 \\
 \path{SgaExponent/FieldPower.lean} & Trace-commutator bound, Frobenius kernel/Jacobian, Thm.~\ref{thm:field-reduced}(1) & 1,712 \\
 \path{SgaExponent/MainTheorem.lean} & Thm.~\ref{thm:main}, Cors.~\ref{cor:nonzero}--\ref{cor:primes}, Thm.~\ref{thm:field-reduced}(2) & 279 \\
-\path{SgaExponent/Deligne.lean} & Deligne's theorem and exact ranks $1, 2$ (Thm.~\ref{thm:deligne-small}) & 1,222 \\
+\path{SgaExponent/Deligne.lean} & Deligne's theorem and exact ranks $1, 2$ & 1,222 \\
 \path{SgaExponent/RankThree.lean} & Local cocommutativity in rank $3$ and $\operatorname{opt}(3) = 3$ & 414 \\
-\path{SgaExponent/RankFour.lean} & Trace-Cayley--Hamilton proof of universal $[8] = 1$ in rank $4$ & 367 \\
+\path{SgaExponent/RankFour.lean} & Trace--Cayley--Hamilton proof of universal $[8] = 1$ in rank $4$ & 367 \\
 \path{SgaExponent/RankFourWitness.lean} & Self-contained order-$8$ witness and $\operatorname{opt}(4) = 8$ & 1,036 \\
+\path{SgaExponent/Orbit.lean} & Translation power recurrence $\sum c_i x^{ij} = 0$ and elimination & 370 \\
+\path{SgaExponent/Newton.lean} & Integral Newton identities via Leibniz differentiation & 196 \\
+\path{SgaExponent/Bounds.lean} & Explicit universal killing exponent $F(n) = n!\,n^n$ & 153 \\
+\path{SgaExponent/SmallPowers.lean} & Exact prime ranks $\operatorname{opt}(p) = p$, $[32] = 1$ (rank $8$), $[27] = 1$ (rank $9$) & 512 \\
 \bottomrule
 \end{tabular}
-\caption{Structure of the \texttt{palomar-v4.36} Lean~4 project (\texttt{leanprover/lean4:v4.36.0}, Mathlib \texttt{fc4f59e5}; \texttt{lake build}: 18,276 jobs, 0 errors, 0 warnings in all proof modules; \texttt{lake comparator --config comparator.json} accepts all 10 declarations under \texttt{\{propext, Classical.choice, Quot.sound\}}).}
+\caption{Structure of the \texttt{palomar-v4.36} Lean~4 project (\texttt{leanprover/lean4:v4.36.0}, Mathlib \texttt{fc4f59e5}; 0 errors, 0 warnings in all proof modules; \texttt{lake comparator --config comparator.json} accepts all 14 declarations under \texttt{\{propext, Classical.choice, Quot.sound\}}).}
 \end{table}
 
 \subsection*{Attribution and Related Formalizations}

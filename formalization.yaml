@@ -2,22 +2,22 @@
 version: "v0.4"
 
 project:
-  name: "Universal Killing Exponents for Finite Locally Free Group Schemes (SGA 3, including opt(3) = 3 and opt(4) = 8)"
+  name: "Universal Killing Exponents for Finite Locally Free Group Schemes (SGA 3: opt(4) = 8, opt(p) = p, F(n) = n! n^n)"
   description: >-
-    Lean 4 (v4.36.0) formalization of SGA 3 Exp. VIIA Prop. 8.5 (finite group schemes over
-    fields), SGA 3 Exp. VIIA Cor. 8.5.2 (finite locally free group schemes over reduced bases),
-    Deligne's theorem (finite locally free commutative group schemes over arbitrary commutative
-    rings)—all three universe-polymorphic in Type u, Type v—and seven unconditional theorems on
-    the Type 0 universal killing exponent (IsUniversalKillingExponent.{0, 0}, matching
-    google-deepmind/formal-conjectures): existence of a universal killing exponent n^k,
-    non-vanishing of opt(n), exact prime-support characterization p | opt(n) <-> p | n, and
-    the exact closed forms opt(1) = 1, opt(2) = 2, opt(3) = 3, and opt(4) = 8. In rank 4, the
-    universal upper bound [8] = 1 is proved unconditionally via translation-trace cyclicity,
-    Cayley-Hamilton, Newton's identity without dividing by 2, multiplicativity, and a square-zero
-    counit ideal, while the lower bound 8 | opt(4) is proved by a self-contained order-8 witness
-    over Z[a,b]/(a^3,b^3,2-a^2b). In the literature, Murty and Zong (2016) proved opt(n) = n for
-    every square-free rank n; the exact general formula for opt(n) across higher non-square-free
-    ranks (such as n = 8, 9, 12, ...) remains open.
+    Lean 4 (v4.36.0) formalization of 14 unconditional theorems on killing exponents of finite
+    locally free group schemes: SGA 3 Exp. VIIA Prop. 8.5 (over fields), SGA 3 Exp. VIIA Cor. 8.5.2
+    (over reduced bases), and Deligne's theorem (commutative group schemes)—all three
+    universe-polymorphic in Type u, Type v—together with eleven Type 0 theorems on
+    IsUniversalKillingExponent.{0, 0} (matching google-deepmind/formal-conjectures): existence
+    of a universal killing exponent n^k, an explicit universal bound F(n) = n! * n^n for every
+    rank n >= 1, non-vanishing of opt(n), exact prime-support characterization p | opt(n) <-> p | n,
+    exact prime-rank formula opt(p) = p for every prime p, exact small-rank values opt(1) = 1,
+    opt(2) = 2, opt(3) = 3, and opt(4) = 8 (universal upper bound [8] = 1 paired with a
+    self-contained order-8 witness over Z[a,b]/(a^3,b^3,2-a^2b)), and sharp universal upper bounds
+    [32] = 1 in rank 8 (hence opt(8) in {8, 16, 32}) and [27] = 1 in rank 9 (hence opt(9) in
+    {9, 27}). In the literature, Murty and Zong (2016) proved opt(n) = n for every square-free
+    rank n; the exact values of opt(8), opt(9), and the general formula across non-square-free
+    ranks remain open.
   authors:
     - "Romain Kocupyr"
   license: "Apache-2.0"
@@ -61,7 +61,7 @@ sources:
     relationship: "formalizes"
     identifier: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean"
     license: "Apache-2.0"
-  - title: "Universal Killing Exponents and Exact Rank-Four Exponent opt(4) = 8 for Finite Locally Free Group Schemes (accompanying note paper/PAPER_NOTE.pdf)"
+  - title: "Universal Killing Exponents for Finite Locally Free Group Schemes (accompanying note paper/PAPER_NOTE.pdf)"
     authors: ["Romain Kocupyr"]
     type: "paper"
     relationship: "formalizes"
@@ -80,7 +80,8 @@ related_formalizations:
       decomposition helpers (in SgaExponent/FieldPower.lean), combines them with a self-contained
       trace-commutator lemma and Frobenius-kernel/Jacobian prime-power dimension proof for
       killed_by_rank_field and field_killed_pow, and builds the reduced-base, Deligne, universal
-      power-exponent, prime-support, rank-3, and rank-4 theorems on top.
+      power-exponent, explicit universal bound, prime-rank, rank-4, rank-8, and rank-9 theorems
+      on top.
   - id: "https://github.com/google-deepmind/formal-conjectures"
     relationship: "builds-on"
     note: >-
@@ -107,25 +108,23 @@ review:
 scope:
   summary: >-
     Proves all three universe-polymorphic research-solved variants of killed_by_rank (field,
-    reduced_base, commutative / Deligne) and seven unconditional Type 0 theorems on
-    optimal_exponent (exists_power, ne_zero, prime_dvd_iff, one, two, three, four, instantiating
-    IsUniversalKillingExponent.{0, 0} as in google-deepmind/formal-conjectures). In particular,
-    SgaExponent/RankThree.lean proves opt(3) = 3 directly via local cocommutativity and Deligne,
-    SgaExponent/RankFour.lean proves the universal upper bound [8] = 1 for every rank-4 finite
-    locally free group scheme over any commutative ring via trace cyclicity, Cayley-Hamilton,
-    Newton's identity 2b = a^2 - tr(T^2), multiplicativity, and a square-zero counit ideal, and
-    SgaExponent/RankFourWitness.lean provides a self-contained Mathlib-only rank-4 order-8 witness
-    over Z[a,b]/(a^3,b^3,2-a^2b) (independent of Counterexamples.GrothendieckPower, which is cited
-    as background) yielding opt(4) = 8. Mathematically, any universal killing exponent certified
-    in Type 0 transfers to arbitrary Lean universes by Zariski localization and specialization from
-    FramedRing n (and in rank 4 directly via RankFour.Four.free_eight); this cross-universe
-    transfer is explained in README.md and paper/PAPER_NOTE.pdf and is not separately included in
-    comparator.json. In the literature, Murty and Zong (2016) proved opt(n) = n for every
-    square-free rank n (formalizing the general square-free case in Lean remains open), and
-    determining the general formula for opt(n) across higher non-square-free ranks (n = 8, 9,
-    12, ...) remains open. Zero sorry_count and empty axioms refer specifically to the checked
-    proof modules (Solution.lean and SgaExponent/*.lean); Challenge.lean intentionally contains
-    ten sorry placeholders as the Palomar audit surface.
+    reduced_base, commutative / Deligne) and eleven unconditional Type 0 theorems on
+    optimal_exponent (exists_power, ne_zero, prime_dvd_iff, one, two, three, four, explicit_bound,
+    prime, eight_upper, nine_upper, instantiating IsUniversalKillingExponent.{0, 0} as in
+    google-deepmind/formal-conjectures). In particular, RankFour.lean and RankFourWitness.lean
+    establish opt(4) = 8, Orbit.lean and Bounds.lean prove the explicit universal bound
+    F(n) = n! * n^n for every rank n >= 1, and Newton.lean and SmallPowers.lean prove opt(p) = p
+    for every prime p as well as the universal bounds [32] = 1 in rank 8 (opt(8) in {8, 16, 32})
+    and [27] = 1 in rank 9 (opt(9) in {9, 27}). Mathematically, any universal killing exponent
+    certified in Type 0 transfers to arbitrary Lean universes by Zariski localization and
+    specialization from FramedRing n; this cross-universe transfer is explained in README.md and
+    paper/PAPER_NOTE.pdf and is not separately included in comparator.json. In the literature,
+    Murty and Zong (2016) proved opt(n) = n for every square-free rank n (formalizing the general
+    composite square-free case in Lean remains open), and determining the exact values opt(8),
+    opt(9), and the general formula across non-square-free ranks remains open. Zero sorry_count
+    and empty axioms refer specifically to the checked proof modules (Solution.lean and
+    SgaExponent/*.lean); Challenge.lean intentionally contains fourteen sorry placeholders as the
+    Palomar audit surface.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []

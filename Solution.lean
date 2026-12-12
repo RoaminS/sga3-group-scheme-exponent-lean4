@@ -73,4 +73,25 @@ theorem optimal_exponent.variants.four :
     sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 4 m} : Set ℕ) = 8 :=
   optimal_exponent_four
 
+/-- A uniform bound over Type 0 for every positive rank. -/
+theorem optimal_exponent.variants.explicit_bound (n : ℕ+) :
+    IsUniversalKillingExponent.{0, 0} n
+      (⟨(n : ℕ).factorial, Nat.factorial_pos _⟩ * n^(n : ℕ)) :=
+  Orbit.explicit_bound n
+
+/-- Exact prime ranks over Type 0, including ranks five and seven. -/
+theorem optimal_exponent.variants.prime (n : ℕ+) (hp : Nat.Prime n) :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} n m} : Set ℕ) = n :=
+  Orbit.prime_value n hp
+
+/-- Universal exponent 32 in rank eight over Type 0. -/
+theorem optimal_exponent.variants.eight_upper :
+    IsUniversalKillingExponent.{0, 0} 8 32 :=
+  Orbit.upper8
+
+/-- Universal exponent 27 in rank nine over Type 0. -/
+theorem optimal_exponent.variants.nine_upper :
+    IsUniversalKillingExponent.{0, 0} 9 27 :=
+  Orbit.upper9
+
 end FiniteLocallyFreeGroupSchemeExponent

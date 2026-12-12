@@ -24,14 +24,14 @@ limitations under the License.
 
 Statements for `killed_by_rank.variants.{field, reduced_base, commutative}` are copied verbatim
 from `google-deepmind/formal-conjectures`
-(`FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean`), together with seven
-unconditional `optimal_exponent` structural theorems.
+(`FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean`), together with eleven
+`optimal_exponent` structural theorems.
 
 ## Universe Scope and Mathematical Context
 
 - The three `killed_by_rank.variants.*` theorems are universe-polymorphic (`Type*`, i.e.,
   arbitrary Lean universes `Type u`, `Type v`).
-- Following `google-deepmind/formal-conjectures`, the seven `optimal_exponent.variants.*`
+- Following `google-deepmind/formal-conjectures`, the eleven `optimal_exponent.variants.*`
   statements instantiate `IsUniversalKillingExponent.{0, 0}` and therefore directly certify
   universal killing exponents over commutative base rings `R : Type 0` and commutative Hopf
   algebras `A : Type 0`. Mathematically, any universal killing exponent verified on the universal
@@ -43,7 +43,8 @@ unconditional `optimal_exponent` structural theorems.
 - In the mathematical literature, Murty and Zong (2016) proved that every finite locally free
   group scheme of square-free rank `n` is killed by `n`, which together with `μₙ` gives
   `opt(n) = n` for every square-free `n`. The small-rank targets below are
-  `opt(1)=1`, `opt(2)=2`, `opt(3)=3` and `opt(4)=8`.
+  `opt(1)=1`, `opt(2)=2`, `opt(3)=3` and `opt(4)=8`. We also compare a uniform bound,
+  the prime-rank formula, and universal exponents 32 in rank 8 and 27 in rank 9.
 - Every theorem below uses a deliberate `sorry` placeholder for comparison with `Solution.lean`.
 -/
 
@@ -64,7 +65,7 @@ def IsKilledBy (R : Type u) [CommRing R] (A : Type v) [CommRing A] [HopfAlgebra 
 `R : Type u` with coordinate Hopf algebra `A : Type v`, is killed by `m`.
 
 The hypotheses that `A` is finite and projective over `R`, with constant `rankAtStalk` equal to
-`n`, express that the group scheme is finite locally free of rank `n`. The seven
+`n`, express that the group scheme is finite locally free of rank `n`. The eleven
 `optimal_exponent.variants.*` theorems below instantiate this predicate at `.{0, 0}` (`Type 0`),
 matching `google-deepmind/formal-conjectures`. -/
 def IsUniversalKillingExponent (n m : ℕ+) : Prop :=
@@ -138,6 +139,27 @@ theorem optimal_exponent.variants.three :
 (`IsUniversalKillingExponent.{0, 0}`) is `8`. -/
 theorem optimal_exponent.variants.four :
     sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 4 m} : Set ℕ) = 8 := by
+  sorry
+
+/-- A uniform bound over Type 0 for every positive rank. -/
+theorem optimal_exponent.variants.explicit_bound (n : ℕ+) :
+    IsUniversalKillingExponent.{0, 0} n
+      (⟨(n : ℕ).factorial, Nat.factorial_pos _⟩ * n^(n : ℕ)) := by
+  sorry
+
+/-- Exact prime ranks over Type 0, including ranks five and seven. -/
+theorem optimal_exponent.variants.prime (n : ℕ+) (hp : Nat.Prime n) :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} n m} : Set ℕ) = n := by
+  sorry
+
+/-- Universal exponent 32 in rank eight over Type 0. -/
+theorem optimal_exponent.variants.eight_upper :
+    IsUniversalKillingExponent.{0, 0} 8 32 := by
+  sorry
+
+/-- Universal exponent 27 in rank nine over Type 0. -/
+theorem optimal_exponent.variants.nine_upper :
+    IsUniversalKillingExponent.{0, 0} 9 27 := by
   sorry
 
 end FiniteLocallyFreeGroupSchemeExponent

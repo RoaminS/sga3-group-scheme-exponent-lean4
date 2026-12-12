@@ -11,7 +11,11 @@
     "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.one",
     "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.two",
     "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.three",
-    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.four"
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.four",
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.explicit_bound",
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.prime",
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.eight_upper",
+    "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent.variants.nine_upper"
   ],
   "definition_names": [],
   "permitted_axioms": [
