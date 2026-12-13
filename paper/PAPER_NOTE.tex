@@ -27,22 +27,22 @@
 \DeclareMathOperator{\Hom}{Hom}
 \DeclareMathOperator{\detop}{det}
 
-\title[Universal Killing Exponents: $\operatorname{opt}(4) = 8$, $\operatorname{opt}(p^2) \mid p^3$, $n^{2\lceil \log_2 n \rceil}$]{Universal Killing Exponents for Finite Locally Free Group Schemes: $\operatorname{opt}(4) = 8$, Prime-Power Bounds $p^{3r+1}$ and $p^3$, and the Quasi-Polynomial Bound $n^{2\lceil \log_2 n \rceil}$}
+\title[Universal Killing Exponents: $\operatorname{opt}(4)=8$, $\operatorname{opt}(12)=24$, Square-Free, $n^{2\lceil \log_2 n \rceil}$]{Universal Killing Exponents for Finite Locally Free Group Schemes: $\operatorname{opt}(4) = 8$, $\operatorname{opt}(12) = 24$, Primary Reduction, Square-Free Ranks, and the Quasi-Polynomial Bound $n^{2\lceil \log_2 n \rceil}$}
 
 \author{Romain Kocupyr}
-\date{December 12, 2026}
+\date{December 13, 2026}
 
 \begin{document}
 
 \begin{abstract}
 Grothendieck asked in SGA~3 whether every finite locally free group scheme $G$ of rank $n$ over an arbitrary commutative ring $R$ is killed by $n$. While this holds for commutative group schemes (Deligne), over fields or reduced bases (SGA~3), and for every square-free rank $n$ (Murty--Zong, giving $\operatorname{opt}(n) = n$ for all square-free $n$), rank-$4$ non-commutative counterexamples over $\mathbb{Z}[a,b]/(a^3,b^3,2-a^2b)$ of exact order $8$ (Mathew, \texttt{arXiv:2609.00110}; Mathlib's \texttt{Counterexamples.GrothendieckPower}) rule out $n$ itself as a universal exponent in general, leaving open the optimal universal killing exponent $\operatorname{opt}(n)$ across non-square-free ranks.
 
-We present a self-contained Lean~4 formalization (pinned on branch \texttt{palomar-v4.36} to Lean~\texttt{v4.36.0} and Mathlib~\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}, with \texttt{lake comparator} verification of all seventeen declarations in \texttt{Solution.lean} under strictly \texttt{\{propext, Classical.choice, Quot.sound\}} and zero \texttt{sorry} across all proof modules, outside the seventeen deliberate placeholders in \texttt{Challenge.lean}) establishing seventeen unconditional theorems:
+We present a self-contained Lean~4 formalization (pinned on branch \texttt{palomar-v4.36} to Lean~\texttt{v4.36.0} and Mathlib~\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}, with \texttt{lake comparator} verification of all twenty-one declarations in \texttt{Solution.lean} under strictly \texttt{\{propext, Classical.choice, Quot.sound\}} and zero \texttt{sorry} across all proof modules, outside the twenty-one deliberate placeholders in \texttt{Challenge.lean}) establishing twenty-one unconditional theorems:
 \begin{enumerate}
   \item Every finite locally free group scheme of rank $n$ over a field (SGA~3, Exp.~VIIA, Prop.~8.5), over any reduced commutative ring (SGA~3, Exp.~VIIA, Cor.~8.5.2), or that is commutative over any commutative ring (Deligne's theorem) is killed by $n$ (all three universe-polymorphic in Lean).
   \item Within the \texttt{Type 0} scope matching \texttt{google-deepmind/formal-conjectures} (\texttt{IsUniversalKillingExponent.\{0, 0\}}), for every rank $n \ge 1$ there exists $k \ge 1$ such that $n^k$ is a universal killing exponent, and explicitly the quasi-polynomial pure-rank-power exponent $n^{2\lceil \log_2 n \rceil}$ (improving on $n!\,n^n$) kills every rank-$n$ group scheme; consequently $\operatorname{opt}(n) \ne 0$ and $p \mid \operatorname{opt}(n) \iff p \mid n$ for every prime $p$.
-  \item Exact closed forms $\operatorname{opt}(1) = 1$, $\operatorname{opt}(2) = 2$, $\operatorname{opt}(3) = 3$, $\operatorname{opt}(p) = p$ for every prime $p$, and the sharp rank-$4$ theorem $\operatorname{opt}(4) = 8$.
-  \item For every prime $p$ and every $r \ge 0$, every group scheme of prime-power rank $p^{r+1}$ is killed by $p^{3r+1}$ (sub-cubic, $< n^3$); in particular every prime-square rank $p^2$ is killed by $p^3$ (forcing $\operatorname{opt}(p^2) \in \{p^2, p^3\}$ for infinitely many non-square-free ranks), while in ranks $8$ and $9$ we obtain $[32] = 1$ ($\operatorname{opt}(8) \in \{8, 16, 32\}$) and $[27] = 1$ ($\operatorname{opt}(9) \in \{9, 27\}$).
+  \item A general \emph{primary-reduction theorem}: $M$ is a universal killing exponent in rank $n$ whenever $d \cdot r \mid M$ for every factorization $n = dm$ with $m = p^r$ a prime power and $r$ universal in rank $m$. As immediate corollaries, we formalize Murty--Zong's theorem $\operatorname{opt}(n) = n$ for \emph{every square-free rank $n \ge 1$} (including $\operatorname{opt}(6) = 6$), and pair it with $\operatorname{opt}(4) = 8$ and $G_4 \times \mu_3$ to certify $\operatorname{opt}(12) = 24$.
+  \item Exact closed forms $\operatorname{opt}(1) = 1$, $\operatorname{opt}(2) = 2$, $\operatorname{opt}(3) = 3$, $\operatorname{opt}(p) = p$ for every prime $p$, $\operatorname{opt}(4) = 8$, $\operatorname{opt}(6) = 6$, $\operatorname{opt}(12) = 24$, and $\operatorname{opt}(n) = n$ for all square-free $n$; for every prime power $p^{r+1}$, $[p^{3r+1}] = 1$ (and $[p^3] = 1$ in every prime-square rank $p^2$), while in ranks $8$ and $9$ we obtain $[32] = 1$ ($\operatorname{opt}(8) \in \{8, 16, 32\}$) and $[27] = 1$ ($\operatorname{opt}(9) \in \{9, 27\}$).
 \end{enumerate}
 All explicit uniform and prime-power bounds flow from translation-trace cyclicity $\Tr(U)(U - I) = 0$, the Cayley--Hamilton power recurrence $\sum c_i x^{ij} = 0$, and integral Newton identities proved via Leibniz differentiation of $\detop(I - XM)$.
 \end{abstract}
@@ -57,7 +57,7 @@ A positive integer $m \in \mathbb{N}^+$ is a \emph{universal killing exponent in
 \[
   \operatorname{opt}(n) \;:=\; \inf \bigl\{\, m \in \mathbb{N}^+ \mid m \text{ is a universal killing exponent in rank } n \,\bigr\} \in \mathbb{N},
 \]
-with $\inf \emptyset = 0$. In Lean~4, matching \cite{FormalConjectures}, the fourteen compared \texttt{optimal\_exponent.variants.*} declarations instantiate \texttt{IsUniversalKillingExponent.\{0, 0\}} (quantifying over rings $R$ and Hopf algebras $A$ in \texttt{Type 0}); Remark~\ref{rem:universes} explains the cross-universe transfer.
+with $\inf \emptyset = 0$. In Lean~4, matching \cite{FormalConjectures}, the eighteen compared \texttt{optimal\_exponent.variants.*} declarations instantiate \texttt{IsUniversalKillingExponent.\{0, 0\}} (quantifying over rings $R$ and Hopf algebras $A$ in \texttt{Type 0}); Remark~\ref{rem:universes} explains the cross-universe transfer.
 
 By Deligne's theorem \cite{TateOort1970}, every commutative finite locally free group scheme of rank $n$ is killed by $n$; by SGA~3, Exp.~VIIA, Prop.~8.5 and Cor.~8.5.2, the same holds over any field or reduced base ring. Murty and Zong \cite{MurtyZong2016} proved $\operatorname{opt}(n) = n$ for every square-free $n$, while Torti \cite{Torti2024,Torti2026} establishes positive cases over local Artin rings. Conversely, Akhil Mathew's rank-$4$ construction \cite{Mathew2026Paper} (and Mathlib's \texttt{Counterexamples.GrothendieckPower} \cite{Mathew2026Mathlib}, authored by Akhil Mathew and crediting the construction and formalization to Codex and Claude) exhibits a rank-$4$ group scheme over $\mathbb{Z}[a,b]/(a^3,b^3,2-a^2b)$ of exact order $8$ (hence $8 \mid \operatorname{opt}(4)$), and prime-square rank-$p^2$ counterexamples were subsequently constructed \cite{GrothendieckRankP2}, ruling out $n$ itself as a universal exponent in general.
 
@@ -77,22 +77,23 @@ Within the \texttt{Type 0} universal-exponent framework (\texttt{IsUniversalKill
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Exact small ranks, prime ranks, and prime powers]\label{thm:powers}
+\begin{theorem}[Primary reduction, square-free ranks, exact small/composite ranks, and prime powers]\label{thm:powers}
 Within \texttt{IsUniversalKillingExponent.\{0, 0\}}:
 \begin{enumerate}
-  \item $\operatorname{opt}(1) = 1$, $\operatorname{opt}(2) = 2$, $\operatorname{opt}(3) = 3$, and $\operatorname{opt}(p) = p$ for every prime $p$.
-  \item $\operatorname{opt}(4) = 8$.
-  \item For every prime $p$ and every $r \ge 0$, $p^{3r + 1}$ is a universal killing exponent in rank $p^{r+1}$. In particular, $p^3$ is a universal killing exponent in rank $p^2$ (forcing $\operatorname{opt}(p^2) \in \{p^2, p^3\}$ for every prime $p$).
-  \item In ranks $8$ and $9$, $32$ and $27$ are universal killing exponents (forcing $\operatorname{opt}(8) \in \{8, 16, 32\}$ and $\operatorname{opt}(9) \in \{9, 27\}$).
+  \item \textbf{Primary reduction (\texttt{primary\_reduction}):} $M \in \mathbb{N}^+$ is a universal killing exponent in rank $n$ whenever for every factorization $n = d m$ with $m = p^r$ a prime power there exists a universal killing exponent $e$ in rank $m$ with $d \cdot e \mid M$.
+  \item \textbf{Square-free ranks (\texttt{squarefree}):} $\operatorname{opt}(n) = n$ for every square-free $n \in \mathbb{N}^+$ (formalizing Murty--Zong \cite{MurtyZong2016}; in particular $\operatorname{opt}(1)=1$, $\operatorname{opt}(2)=2$, $\operatorname{opt}(3)=3$, $\operatorname{opt}(6)=6$, and $\operatorname{opt}(p)=p$ for every prime $p$).
+  \item \textbf{Exact non-square-free ranks:} $\operatorname{opt}(4) = 8$ and $\operatorname{opt}(12) = 24$.
+  \item \textbf{Prime powers:} For every prime $p$ and every $r \ge 0$, $p^{3r + 1}$ is a universal killing exponent in rank $p^{r+1}$. In particular, $p^3$ is a universal killing exponent in rank $p^2$ (forcing $\operatorname{opt}(p^2) \in \{p^2, p^3\}$ for every prime $p$).
+  \item \textbf{Ranks $8$ and $9$:} $32$ and $27$ are universal killing exponents in ranks $8$ and $9$ respectively (forcing $\operatorname{opt}(8) \in \{8, 16, 32\}$ and $\operatorname{opt}(9) \in \{9, 27\}$).
 \end{enumerate}
 \end{theorem}
 
 \begin{remark}[Honest scope and remaining open problems]\label{rem:scope}
-Theorem~\ref{thm:main}(2) upgrades non-constructive existence to an explicit quasi-polynomial bound $n^{2\lceil \log_2 n \rceil}$ whose logarithm is $O((\log n)^2)$ and whose prime support equals that of $n$. Theorem~\ref{thm:powers} settles $\operatorname{opt}(4) = 8$, all prime ranks $\operatorname{opt}(p) = p$, all prime-square upper bounds $[p^3] = 1$, and sub-cubic upper bounds $[p^{3r+1}] = 1$ for every prime power $p^{r+1}$. Formalizing Murty--Zong for composite square-free ranks in Lean, determining exact values $\operatorname{opt}(8) \in \{8, 16, 32\}$ and $\operatorname{opt}(9) \in \{9, 27\}$, and establishing the general closed form across arbitrary non-square-free ranks remain open.
+Theorem~\ref{thm:main}(2) upgrades non-constructive existence to an explicit quasi-polynomial bound $n^{2\lceil \log_2 n \rceil}$ whose logarithm is $O((\log n)^2)$ and whose prime support equals that of $n$. Theorem~\ref{thm:powers} formalizes the general primary-reduction theorem, Murty--Zong's square-free formula $\operatorname{opt}(n) = n$, the exact non-square-free values $\operatorname{opt}(4) = 8$ and $\operatorname{opt}(12) = 24$, all prime-square upper bounds $[p^3] = 1$, and sub-cubic upper bounds $[p^{3r+1}] = 1$ for every prime power $p^{r+1}$. Determining exact values of $\operatorname{opt}(8) \in \{8, 16, 32\}$, $\operatorname{opt}(9) \in \{9, 27\}$, and the general closed form across arbitrary higher prime powers remains open.
 \end{remark}
 
 \begin{remark}[Lean universe scope and cross-universe transfer]\label{rem:universes}
-In our Lean~4 formalization, the three statements in Theorem~\ref{thm:classical} (\texttt{killed\_by\_rank.variants.\{field, reduced\_base, commutative\}}) are universe-polymorphic (\texttt{Type u}, \texttt{Type v}). Matching \cite{FormalConjectures}, all fourteen \texttt{optimal\_exponent.variants.*} declarations instantiate \texttt{IsUniversalKillingExponent.\{0, 0\}} (\texttt{Type 0}). Mathematically, the broader conclusion across arbitrary Lean universes follows immediately from specialization from the universal framed Hopf ring $B_n = \mathrm{FramedRing}\ n$ (in \texttt{Type 0}) combined with Zariski-local detection (\texttt{SgaExponent.killed\_of\_localized\_values}, universe-polymorphic), while $\mu_n$ and our rank-$4$ order-$8$ witness already live in \texttt{Type 0}.
+In our Lean~4 formalization, the three statements in Theorem~\ref{thm:classical} (\texttt{killed\_by\_rank.variants.\{field, reduced\_base, commutative\}}) are universe-polymorphic (\texttt{Type u}, \texttt{Type v}). Matching \cite{FormalConjectures}, all eighteen \texttt{optimal\_exponent.variants.*} declarations instantiate \texttt{IsUniversalKillingExponent.\{0, 0\}} (\texttt{Type 0}). Mathematically, the broader conclusion across arbitrary Lean universes follows immediately from specialization from the universal framed Hopf ring $B_n = \mathrm{FramedRing}\ n$ (in \texttt{Type 0}) combined with Zariski-local detection (\texttt{SgaExponent.killed\_of\_localized\_values}, universe-polymorphic), while $\mu_n$ and our rank-$4$ order-$8$ witness already live in \texttt{Type 0}.
 \end{remark}
 
 \section{Universal Framed Hopf Algebras, Fields, Reduced Bases, and Deligne}
@@ -137,9 +138,13 @@ Differentiating the Leibniz expansion of $Q(X) = \detop(I - XM) = \sum c_i X^i$ 
 \end{itemize}
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{thm:powers}(1)--(3): Primary reduction, square-free ranks, and $\operatorname{opt}(12) = 24$]
+Localizing a finite locally free rank-$n$ group scheme at any prime ideal $\mathfrak{p}$ of $R$ and passing to a strict/Henselian-style Artinian fiber split (reproduced in \path{Solution.lean}) decomposes the neutral connected component $G^0_{\mathfrak{p}}$ into a finite locally free group scheme of prime-power rank $m = p^r \mid n$, while the \'etale component group has rank $d = n / m$. Applying $[d]$ maps every section into the neutral component $G^0$, where any universal killing exponent $e$ in rank $m$ annihilates it, yielding $[d e] = 1$ locally and hence $[M] = 1$ globally whenever $d e \mid M$ across all prime-power divisors $m = p^r \mid n$. For square-free $n$, the only prime-power divisors have $r \le 1$, where $\operatorname{opt}(1)=1$ and $\operatorname{opt}(p)=p$, giving $d \cdot m = n \mid n$ and hence $\operatorname{opt}(n) = n$. For $n = 12$, the prime-power divisors are $1, 2, 3, 4$ with exponents $1, 2, 3, 8$, so $d \cdot e \in \{12, 24\}$ always divides $24$; conversely, $\mu_{12}$ forces $12 \mid \operatorname{opt}(12)$ and the product $G_4 \times \mu_3$ retracts onto our rank-$4$ order-$8$ witness $G_4$, forcing $8 \mid \operatorname{opt}(12)$ and hence $\operatorname{lcm}(8, 12) = 24 \mid \operatorname{opt}(12)$, yielding $\operatorname{opt}(12) = 24$.
+\end{proof}
+
 \section{Formal Verification in Lean 4 and Attribution}
 
-On branch \path{palomar-v4.36}, all seventeen declarations are formalized and verified under Lean~4 (\path{leanprover/lean4:v4.36.0}, full \texttt{module} system across all 20 \texttt{.lean} files) and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. Verification is reproduced via \texttt{lake exe cache get}, \texttt{lake build}, and \texttt{lake comparator --config comparator.json}. The audit surface \path{Challenge.lean} deliberately contains seventeen \texttt{sorry} placeholders; \path{Solution.lean}, \path{SgaExponent.lean}, and all seventeen modules under \path{SgaExponent/} contain zero \texttt{sorry}, zero custom axioms, and build with zero errors and zero warnings, with all seventeen compared declarations depending strictly on \texttt{\{propext, Classical.choice, Quot.sound\}}. (In our Colab pre-check, where \texttt{bwrap} is absent, \texttt{lake comparator} ran with \texttt{--inadvisably-no-sandbox}; full Bubblewrap-sandboxed verification is executed by Palomar's CI, where the 10-theorem v2 already passed run \texttt{48972073586}.)
+On branch \path{palomar-v4.36}, all twenty-one declarations are formalized and verified under Lean~4 (\path{leanprover/lean4:v4.36.0}, full \texttt{module} system across all 20 \texttt{.lean} files) and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. Verification is reproduced via \texttt{lake exe cache get}, \texttt{lake build}, and \texttt{lake comparator --config comparator.json}. The audit surface \path{Challenge.lean} deliberately contains twenty-one \texttt{sorry} placeholders; \path{Solution.lean}, \path{SgaExponent.lean}, and all seventeen modules under \path{SgaExponent/} contain zero \texttt{sorry}, zero custom axioms, and build with zero errors and zero warnings, with all twenty-one compared declarations depending strictly on \texttt{\{propext, Classical.choice, Quot.sound\}}. (In our Colab pre-check, where \texttt{bwrap} is absent, \texttt{lake comparator} ran with \texttt{--inadvisably-no-sandbox}; full Bubblewrap-sandboxed verification is executed by Palomar's CI, where the 10-theorem v2 already passed run \texttt{48972073586}.)
 
 \begin{table}[ht]
 \centering
@@ -148,8 +153,8 @@ On branch \path{palomar-v4.36}, all seventeen declarations are formalized and ve
 \toprule
 Module & Role & Lines \\
 \midrule
-\path{Challenge.lean} & Palomar audit surface (17 deliberate \texttt{sorry} placeholders) & 180 \\
-\path{Solution.lean} & Checked proof surface linking all 17 declarations & 115 \\
+\path{Challenge.lean} & Palomar audit surface (21 deliberate \texttt{sorry} placeholders) & 199 \\
+\path{Solution.lean} & Checked proof surface (all 21 declarations, primary reduction, square-free, $\operatorname{opt}(6)=6$, $\operatorname{opt}(12)=24$) & 2,210 \\
 \path{SgaExponent.lean} & Root module re-exporting all proof modules & 13 \\
 \path{SgaExponent/Obstruction.lean} & Sealed definitions (\texttt{IsKilledBy}, \texttt{IsUniversalKillingExponent}) & 47 \\
 \path{SgaExponent/Defs.lean} & Universal framed Hopf ring $B_n$ and structure laws & 84 \\
@@ -170,7 +175,7 @@ Module & Role & Lines \\
 \path{SgaExponent/PrimePower.lean} & Prime-square $[p^3] = 1$ and prime-power $[p^{3r+1}] = 1$ & 227 \\
 \bottomrule
 \end{tabular}
-\caption{Structure of the \texttt{palomar-v4.36} Lean~4 project (\texttt{leanprover/lean4:v4.36.0}, Mathlib \texttt{fc4f59e5}; 0 errors, 0 warnings in all proof modules; \texttt{lake comparator --config comparator.json} accepts all 17 declarations under \texttt{\{propext, Classical.choice, Quot.sound\}}).}
+\caption{Structure of the \texttt{palomar-v4.36} Lean~4 project (\texttt{leanprover/lean4:v4.36.0}, Mathlib \texttt{fc4f59e5}; 0 errors, 0 warnings in all proof modules; \texttt{lake comparator --config comparator.json} accepts all 21 declarations under \texttt{\{propext, Classical.choice, Quot.sound\}}).}
 \end{table}
 
 \subsection*{Attribution and Related Formalizations}

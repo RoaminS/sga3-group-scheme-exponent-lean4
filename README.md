@@ -2,7 +2,7 @@
 
 Self-contained Lean 4 (`v4.36.0`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) formalization by **Romain Kocupyr**, accompanying [`paper/PAPER_NOTE.pdf`](paper/PAPER_NOTE.pdf) and addressing [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) (`FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean`).
 
-## Main Certified Theorems (17 Pure Mathlib Declarations)
+## Main Certified Theorems (21 Pure Mathlib Declarations)
 
 The definitions `IsKilledBy` and `IsUniversalKillingExponent` in [`Challenge.lean`](Challenge.lean) and [`SgaExponent/Obstruction.lean`](SgaExponent/Obstruction.lean), together with the three `killed_by_rank.variants.*` statements, match verbatim those in `FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean`.
 
@@ -25,12 +25,16 @@ The definitions `IsKilledBy` and `IsUniversalKillingExponent` in [`Challenge.lea
 | `optimal_exponent.variants.prime_power` | `Type 0` (`.{0, 0}`) | **Sub-cubic universal $[p^{3r+1}] = 1$ in every prime-power rank $p^{r+1}$** | [`SgaExponent/PrimePower.lean`](SgaExponent/PrimePower.lean) |
 | `optimal_exponent.variants.eight_upper` | `Type 0` (`.{0, 0}`) | Universal $[32] = 1$ in rank $8$ ($\operatorname{opt}(8) \in \{8, 16, 32\}$) | [`SgaExponent/SmallPowers.lean`](SgaExponent/SmallPowers.lean) |
 | `optimal_exponent.variants.nine_upper` | `Type 0` (`.{0, 0}`) | Universal $[27] = 1$ in rank $9$ ($\operatorname{opt}(9) \in \{9, 27\}$) | [`SgaExponent/SmallPowers.lean`](SgaExponent/SmallPowers.lean) |
+| `optimal_exponent.variants.primary_reduction` | `Type 0` (`.{0, 0}`) | **Primary reduction**: reduces composite rank $n$ to prime-power divisors $p^r \mid n$ | [`Solution.lean`](Solution.lean) |
+| `optimal_exponent.variants.squarefree` | `Type 0` (`.{0, 0}`) | **Murty–Zong theorem**: $\operatorname{opt}(n) = n$ for **every square-free rank $n \ge 1$** | [`Solution.lean`](Solution.lean) |
+| `optimal_exponent.variants.six` | `Type 0` (`.{0, 0}`) | $\operatorname{opt}(6) = 6$ | [`Solution.lean`](Solution.lean) |
+| `optimal_exponent.variants.twelve` | `Type 0` (`.{0, 0}`) | **$\operatorname{opt}(12) = 24$** (first exact composite non-square-free rank) | [`Solution.lean`](Solution.lean) |
 
 ### Scope, Literature Context, and Universe Remarks
 
 - **Exact rank-4 exponent ($\operatorname{opt}(4) = 8$), infinite prime-power families, and quasi-polynomial general bound:** Counterexamples in rank $4$ (Akhil Mathew, `arXiv:2609.00110`, and Mathlib's `Counterexamples/GrothendieckPower.lean` at `0df444a36`, authored by Akhil Mathew and crediting construction and formalization to Codex and Claude) and in prime-square ranks $p^2$ rule out $n$ itself as a universal exponent in general. Here [`SgaExponent/RankFour.lean`](SgaExponent/RankFour.lean) proves the universal upper bound $[8] = 1$ in rank $4$ and [`SgaExponent/RankFourWitness.lean`](SgaExponent/RankFourWitness.lean) independently verifies an explicit order-$8$ witness over $\mathbb{Z}[a,b]/(a^3,b^3,2-a^2b)$ using Mathlib only (without importing `Counterexamples.GrothendieckPower`), establishing **$\operatorname{opt}(4) = 8$**. Extending translation-trace cyclicity ($\operatorname{tr}(U)(U - I) = 0$) with Cayley–Hamilton power recurrences $\sum c_i x^{ij} = 0$ and integral Newton identities (`Orbit.lean`, `Newton.lean`, `Bounds.lean`, `LogBound.lean`, `SmallPowers.lean`, `PrimePower.lean`) establishes the **quasi-polynomial pure-rank-power bound $n^{2\lceil \log_2 n \rceil}$** for all $n \ge 1$, **$\operatorname{opt}(p) = p$** for every prime $p$, **$[p^3] = 1$ for every prime-square rank $p^2$**, **$[p^{3r+1}] = 1$ for every prime-power rank $p^{r+1}$**, **$[32] = 1$ in rank $8$**, and **$[27] = 1$ in rank $9$**.
-- **Square-free ranks and remaining open problems:** Murty and Zong (2016, `arXiv:1609.02988`) proved $\operatorname{opt}(n) = n$ for all square-free ranks $n$. Every prime rank $p$ is certified directly here in Lean; formalizing composite square-free ranks in Lean, settling the exact values of $\operatorname{opt}(8) \in \{8, 16, 32\}$ and $\operatorname{opt}(9) \in \{9, 27\}$, and determining the general formula across non-square-free ranks remain open.
-- **Lean universe scope (`Type 0`):** The three `killed_by_rank.variants.*` theorems are universe-polymorphic (`Type u`, `Type v`). Matching `google-deepmind/formal-conjectures`, all fourteen compared `optimal_exponent.variants.*` declarations instantiate `IsUniversalKillingExponent.{0, 0}` (`Type 0`); mathematical transfer to arbitrary universes via specialization from `FramedRing n : Type 0` and Zariski-local detection is detailed in [`paper/PAPER_NOTE.pdf`](paper/PAPER_NOTE.pdf).
+- **Primary reduction, full square-free theorem, exact rank $12$, and remaining open problems:** Using Artinian neutral-component localization over the universal framed ring, `optimal_exponent.variants.primary_reduction` proves that $M$ is a universal killing exponent in rank $n$ whenever $d \cdot r \mid M$ for every factorization $n = d m$ with $m = p^r$ a prime power and $r$ universal in rank $m$. Specializing this theorem gives a full Lean 4 formalization of Murty and Zong's square-free theorem (**$\operatorname{opt}(n) = n$ for every square-free $n \ge 1$**, including $\operatorname{opt}(6) = 6$), and combining it with $\operatorname{opt}(4) = 8$ and the product witness $G_4 \times \mu_3$ yields **$\operatorname{opt}(12) = 24$**. Settling the exact values of $\operatorname{opt}(8) \in \{8, 16, 32\}$ and $\operatorname{opt}(9) \in \{9, 27\}$ and determining the general formula across higher prime powers remain open.
+- **Lean universe scope (`Type 0`):** The three `killed_by_rank.variants.*` theorems are universe-polymorphic (`Type u`, `Type v`). Matching `google-deepmind/formal-conjectures`, all eighteen compared `optimal_exponent.variants.*` declarations instantiate `IsUniversalKillingExponent.{0, 0}` (`Type 0`); mathematical transfer to arbitrary universes via specialization from `FramedRing n : Type 0` and Zariski-local detection is detailed in [`paper/PAPER_NOTE.pdf`](paper/PAPER_NOTE.pdf).
 
 ## Independent Verification (Pinned Commit on `palomar-v4.36`)
 
@@ -45,8 +49,8 @@ lake comparator --config comparator.json
 ```
 
 Verification summary:
-- **`Challenge.lean`**: intentionally contains **17 deliberate `sorry` placeholders** as the Palomar audit surface.
-- **`Solution.lean` and `SgaExponent/*.lean`**: **0 errors, 0 warnings, 0 `sorry` / custom axioms**; all **17/17** compared declarations depend strictly on `[propext, Classical.choice, Quot.sound]`, accepted by `lake comparator --config comparator.json` (in our Colab container without `bwrap`, comparator ran with `--inadvisably-no-sandbox`; full Bubblewrap-sandboxed verification is performed by Palomar's CI, where the 10-theorem v2 already passed run `48972073586`).
+- **`Challenge.lean`**: intentionally contains **21 deliberate `sorry` placeholders** as the Palomar audit surface.
+- **`Solution.lean` and `SgaExponent/*.lean`**: **0 errors, 0 warnings, 0 `sorry` / custom axioms**; all **21/21** compared declarations depend strictly on `[propext, Classical.choice, Quot.sound]`, accepted by `lake comparator --config comparator.json` (in our Colab container without `bwrap`, comparator ran with `--inadvisably-no-sandbox`; full Bubblewrap-sandboxed verification is performed by Palomar's CI, where the 10-theorem v2 already passed run `48972073586`).
 
 ## Attribution & License
 

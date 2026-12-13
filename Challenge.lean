@@ -178,3 +178,22 @@ theorem optimal_exponent.variants.log_bound (n : ℕ+) :
   sorry
 
 end FiniteLocallyFreeGroupSchemeExponent
+
+namespace FiniteLocallyFreeGroupSchemeExponent
+
+theorem optimal_exponent.variants.primary_reduction (n M : ℕ+)
+    (h : ∀ d : ℕ, ∀ m : ℕ+, (n : ℕ) = d * (m : ℕ) →
+      (∃ p r : ℕ, Nat.Prime p ∧ (m : ℕ) = p^r) →
+      ∃ r : ℕ+, IsUniversalKillingExponent.{0, 0} m r ∧ d * (r : ℕ) ∣ (M : ℕ)) :
+    IsUniversalKillingExponent.{0, 0} n M := by sorry
+
+theorem optimal_exponent.variants.squarefree (n : ℕ+) (hn : Squarefree (n : ℕ)) :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} n m} : Set ℕ) = n := by sorry
+
+theorem optimal_exponent.variants.six :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 6 m} : Set ℕ) = 6 := by sorry
+
+theorem optimal_exponent.variants.twelve :
+    sInf ((↑) '' {m | IsUniversalKillingExponent.{0, 0} 12 m} : Set ℕ) = 24 := by sorry
+
+end FiniteLocallyFreeGroupSchemeExponent
