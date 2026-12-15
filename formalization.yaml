@@ -9,7 +9,7 @@ project:
     (over reduced bases), and Deligne's theorem (commutative group schemes)—all three
     universe-polymorphic in Type u, Type v—together with eighteen Type 0 theorems on
     IsUniversalKillingExponent.{0, 0} (matching google-deepmind/formal-conjectures): existence of
-    a universal killing exponent n^k, the explicit factorial-power bound n! * n^n, the sharp
+    a universal killing exponent n^k, the explicit factorial-power bound n! * n^n, the improved
     quasi-polynomial pure-rank-power bound n^(2 * ceil(log_2 n)) for every rank n >= 1,
     non-vanishing of opt(n), exact prime-support characterization p | opt(n) <-> p | n, exact
     prime-rank formula opt(p) = p for every prime p, universal exponent p^3 for every prime-square
