@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <text>
+    <body>
+      <listBibl>
+        <biblFull>
+          <titleStmt>
+            <title xml:lang="en">Universal Killing Exponents for Finite Locally Free Group Schemes (SGA 3: opt(4) = 8, opt(12) = 24, squarefree opt(n) = n, primary reduction, n^(2 ceil(log_2 n)))</title>
+            <author role="aut">
+              <persName>
+                <forename type="first">Romain</forename>
+                <surname>Kocupyr</surname>
+              </persName>
+              <email>rkocupyr@gmail.com</email>
+              <idno type="orcid">0009-0004-3798-8232</idno>
+            </author>
+          </titleStmt>
+          <publicationStmt>
+            <availability>
+              <licence target="https://spdx.org/licenses/Apache-2.0">Apache-2.0</licence>
+            </availability>
+          </publicationStmt>
+          <notesStmt>
+            <note type="commentary">Machine-checked Lean 4.36.0 formalization assisted by AI proof agents (Codex/Gemini) and verified deterministically by the Lean 4 kernel and comparator.</note>
+            <note type="url">https://github.com/RoaminS/sga3-group-scheme-exponent-lean4</note>
+            <note type="description">Palomar Registry: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040</note>
+          </notesStmt>
+          <sourceDesc>
+            <biblStruct>
+              <analytic>
+                <title xml:lang="en">Universal Killing Exponents for Finite Locally Free Group Schemes (SGA 3: opt(4) = 8, opt(12) = 24, squarefree opt(n) = n, primary reduction, n^(2 ceil(log_2 n)))</title>
+              </analytic>
+              <monogr>
+                <imprint>
+                  <date type="datePub">2026-12-15</date>
+                </imprint>
+              </monogr>
+            </biblStruct>
+          </sourceDesc>
+          <profileDesc>
+            <langUsage>
+              <language ident="en">English</language>
+            </langUsage>
+            <textClass>
+              <keywords scheme="author">
+                <term xml:lang="en">Lean 4</term>
+                <term xml:lang="en">Formal Verification</term>
+                <term xml:lang="en">Mathlib</term>
+                <term xml:lang="en">Palomar Registry</term>
+                <term xml:lang="en">math.AG</term>
+                <term xml:lang="en">math.QA</term>
+              </keywords>
+              <classCode scheme="halDomain" n="math.math-ag"/>
+              <classCode scheme="halTypology" n="UNDEFINED">Preprint</classCode>
+            </textClass>
+            <abstract xml:lang="en">Grothendieck asked in SGA 3 whether every finite locally free group scheme $G$ of rank $n$ over an arbitrary commutative ring $R$ is killed by $n$. While this holds for commutative group schemes (Deligne), over fields or reduced bases (SGA 3), and for every square-free rank $n$ (Murty--Zong, giving $\operatorname{opt}(n) = n$ for all square-free $n$), rank-$4$ non-commutative counterexamples over $\mathbb{Z}[a,b]/(a^3,b^3,2-a^2b)$ of exact order $8$ (Mathew, hexagon:2609.00110; Mathlib's Counterexamples.GrothendieckPower) rule out $n$ itself as a universal exponent in general, leaving open the optimal universal killing exponent $\operatorname{opt}(n)$ across non-square-free ranks. We present a self-contained Lean 4 formalization (pinned on branch palomar-v4.36 to Lean v4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, with lake comparator verification of all twenty-one declarations in Solution.lean under strictly \{propext, Classical.choice, Quot.sound\} and zero sorry across all proof modules, outside the twenty-one deliberate placeholders in Challenge.lean) establishing twenty-one unconditional theorems: \begin{enumerate} \item Every finite locally free group scheme of rank $n$ over a field (SGA 3, Exp. VIIA, Prop. 8.5), over any reduced commutative ring (SGA 3, Exp. VIIA, Cor. 8.5.2), or that is commutative over any commutative ring (Deligne's theorem) is killed by $n$ (all three universe-polymorphic in Lean). \item Within the Type 0 scope matching google-deepmind/formal-conjectures (IsUniversalKillingExponent.\{0, 0\}), for every rank $n \ge 1$ there exists $k \ge 1$ such that $n^k$ is a universal killing exponent, and explicitly the quasi-polynomial pure-rank-power exponent $n^{2\lceil \log_2 n \rceil}$ (improving on $n!\,n^n$) kills every rank-$n$ group scheme; consequently $\operatorname{opt}(n) \ne 0$ and $p \mid \operatorname{opt}(n) \iff p \mid n$ for every prime $p$. \item A general primary-reduction theorem: $M$ is a universal killing exponent in rank $n$ whenever $d \cdot r \mid M$ for every factorization $n = dm$ with $m = p^r$ a prime power and $r$ universal in rank $m$. As immediate corollaries, we formalize Murty--Zong's theorem $\operatorname{opt}(n) = n$ for every square-free rank $n \ge 1$ (including $\operatorname{opt}(6) = 6$), and pair it with $\operatorname{opt}(4) = 8$ and $G_4 \times \mu_3$ to certify $\operatorname{opt}(12) = 24$. \item Exact closed forms $\operatorname{opt}(1) = 1$, $\operatorname{opt}(2) = 2$, $\operatorname{opt}(3) = 3$, $\operatorname{opt}(p) = p$ for every prime $p$, $\operatorname{opt}(4) = 8$, $\operatorname{opt}(6) = 6$, $\operatorname{opt}(12) = 24$, and $\operatorname{opt}(n) = n$ for all square-free $n$; for every prime power $p^{r+1}$, $[p^{3r+1}] = 1$ (and $[p^3] = 1$ in every prime-square rank $p^2$), while in ranks $8$ and $9$ we obtain $[32] = 1$ ($\operatorname{opt}(8) \in \{8, 16, 32\}$) and $[27] = 1$ ($\operatorname{opt}(9) \in \{9, 27\}$). \end{enumerate} All explicit uniform and prime-power bounds flow from translation-trace cyclicity $\Tr(U)(U - I) = 0$, the Cayley--Hamilton power recurrence $\sum c_i x^{ij} = 0$, and integral Newton identities proved via Leibniz differentiation of $\detop(I - XM)$.</abstract>
+          </profileDesc>
+        </biblFull>
+      </listBibl>
+    </body>
+  </text>
+</TEI>

@@ -51,7 +51,7 @@ sources:
     authors: ["Akhil Mathew"]
     type: "article"
     relationship: "background"
-    identifier: "arXiv:2609.00110"
+    identifier: "https://hexagonmath.org/2609.00110v1"
   - title: "Mathlib Counterexamples/GrothendieckPower.lean: A finite free group scheme of rank four that is not killed by four (authored by Akhil Mathew, crediting construction and formalization to Codex and Claude)"
     authors: ["Akhil Mathew"]
     type: "web"

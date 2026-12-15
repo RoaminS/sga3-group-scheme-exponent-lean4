@@ -1,0 +1,86 @@
+{
+  "title": "Universal Killing Exponents for Finite Locally Free Group Schemes (SGA 3: opt(4) = 8, opt(12) = 24, squarefree opt(n) = n, primary reduction, n^(2 ceil(log_2 n)))",
+  "upload_type": "software",
+  "description": "Lean 4 (v4.36.0) formalization of 21 unconditional theorems on killing exponents of finite locally free group schemes: SGA 3 Exp. VIIA Prop. 8.5 (over fields), SGA 3 Exp. VIIA Cor. 8.5.2 (over reduced bases), and Deligne's theorem (commutative group schemes)—all three universe-polymorphic in Type u, Type v—together with eighteen Type 0 theorems on IsUniversalKillingExponent.{0, 0} (matching google-deepmind/formal-conjectures): existence of a universal killing exponent n^k, the explicit factorial-power bound n! * n^n, the sharp quasi-polynomial pure-rank-power bound n^(2 * ceil(log_2 n)) for every rank n >= 1, non-vanishing of opt(n), exact prime-support characterization p | opt(n) <-> p | n, exact prime-rank formula opt(p) = p for every prime p, universal exponent p^3 for every prime-square rank p^2, sub-cubic universal exponent p^(3r+1) for every prime-power rank p^(r+1), a general primary-reduction theorem reducing composite ranks n to prime-power divisors p^r | n, a full Lean 4 formalization of Murty and Zong's square-free theorem opt(n) = n for every square-free rank n >= 1, exact values opt(1) = 1, opt(2) = 2, opt(3) = 3, opt(4) = 8 (universal upper bound [8] = 1 paired with a self-contained order-8 witness over Z[a,b]/(a^3,b^3,2-a^2b)), opt(6) = 6, and opt(12) = 24, plus universal upper bounds [32] = 1 in rank 8 (opt(8) in {8, 16, 32}) and [27] = 1 in rank 9 (opt(9) in {9, 27}). Exact values of opt(8), opt(9), and the general closed form across higher non-square-free prime powers remain open.",
+  "creators": [
+    {
+      "name": "Kocupyr, Romain",
+      "orcid": "0009-0004-3798-8232"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Mathlib",
+    "Palomar Registry",
+    "math.AG",
+    "math.QA",
+    "14L15",
+    "16T05"
+  ],
+  "version": "v1.0.0",
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040",
+      "relation": "isSupplementedBy",
+      "resource_type": "other"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://webusers.imj-prg.fr/~patrick.polo/SGA3/",
+      "relation": "isSupplementTo"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://www.numdam.org/item/ASENS_1970_4_3_1_1_0/",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "arxiv",
+      "identifier": "arXiv:1609.02988",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://hexagonmath.org/2609.00110v1",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Counterexamples/GrothendieckPower.lean",
+      "relation": "cites",
+      "resource_type": "other"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/RoaminS/sga3-group-scheme-exponent-lean4/blob/palomar-v4.36/paper/PAPER_NOTE.pdf",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-workingpaper"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/lefttosolve2/open-math-agents/pull/4358",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/google-deepmind/formal-conjectures",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Lean toolchain: leanprover/lean4:v4.36.0. Comparator-verified declarations: 21. Palomar Registry ID: PALOMAR-2026-12-12-000040."
+}

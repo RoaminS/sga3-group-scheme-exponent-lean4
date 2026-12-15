@@ -1,0 +1,195 @@
+{
+  "schema": "antigravity-oneshot-publish/v1",
+  "generated_date": "2026-12-15",
+  "anti_duplicate_doi_policy": {
+    "rule": "Mint at most ONE software DOI (Zenodo) and ONE canonical preprint/paper DOI (choose arXiv OR Valency OR HAL-DOI). Cross-link all other platforms via URL/SWHID without minting competing DOIs for the same manuscript.",
+    "recommended_stack": [
+      "1. GitHub (public repo + CITATION.cff) [Code/Source]",
+      "2. Palomar Registry (Lean 4 kernel verification + immutable proof record) [Formal Verification]",
+      "3. Zenodo (GitHub Release -> permanent Software DOI via .zenodo.json) [Software Archive]",
+      "4. Software Heritage (codemeta.json -> intrinsic SWHID via GitHub/HAL) [Code Preservation]",
+      "5. Primary Preprint (PICK ONE canonical Paper DOI): arXiv (+ HAL mirror/cross-link) OR HAL/Valency if arXiv endorsement is pending"
+    ],
+    "avoid_redundant_multi_spam": [
+      "Do not submit identical drafts simultaneously to arXiv + Preprints.org + Qeios + Research Square + Valency.",
+      "Use Research Square primarily when tied to a Springer Nature journal In Review submission.",
+      "Use Figshare only as an alternative to Zenodo (not both for the same software release)."
+    ]
+  },
+  "canonical_metadata": {
+    "title": "Universal Killing Exponents for Finite Locally Free Group Schemes (SGA 3: opt(4) = 8, opt(12) = 24, squarefree opt(n) = n, primary reduction, n^(2 ceil(log_2 n)))",
+    "authors": [
+      "Romain Kocupyr"
+    ],
+    "contact_email": "rkocupyr@gmail.com",
+    "license": "Apache-2.0",
+    "version": "v1.0.0",
+    "date": "2026-12-15",
+    "repository": "https://github.com/RoaminS/sga3-group-scheme-exponent-lean4",
+    "commit": "786a798d14871dfb6269c6232f53041df4d90eab",
+    "palomar_id": "PALOMAR-2026-12-12-000040",
+    "arxiv_categories": [
+      "math.AG",
+      "math.QA"
+    ],
+    "msc2020": [
+      "14L15",
+      "16T05"
+    ],
+    "hal_domains": [
+      "math.math-ag"
+    ],
+    "abstract": "Grothendieck asked in SGA 3 whether every finite locally free group scheme $G$ of rank $n$ over an arbitrary commutative ring $R$ is killed by $n$. While this holds for commutative group schemes (Deligne), over fields or reduced bases (SGA 3), and for every square-free rank $n$ (Murty--Zong, giving $\\operatorname{opt}(n) = n$ for all square-free $n$), rank-$4$ non-commutative counterexamples over $\\mathbb{Z}[a,b]/(a^3,b^3,2-a^2b)$ of exact order $8$ (Mathew, hexagon:2609.00110; Mathlib's Counterexamples.GrothendieckPower) rule out $n$ itself as a universal exponent in general, leaving open the optimal universal killing exponent $\\operatorname{opt}(n)$ across non-square-free ranks. We present a self-contained Lean 4 formalization (pinned on branch palomar-v4.36 to Lean v4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, with lake comparator verification of all twenty-one declarations in Solution.lean under strictly \\{propext, Classical.choice, Quot.sound\\} and zero sorry across all proof modules, outside the twenty-one deliberate placeholders in Challenge.lean) establishing twenty-one unconditional theorems: \\begin{enumerate} \\item Every finite locally free group scheme of rank $n$ over a field (SGA 3, Exp. VIIA, Prop. 8.5), over any reduced commutative ring (SGA 3, Exp. VIIA, Cor. 8.5.2), or that is commutative over any commutative ring (Deligne's theorem) is killed by $n$ (all three universe-polymorphic in Lean). \\item Within the Type 0 scope matching google-deepmind/formal-conjectures (IsUniversalKillingExponent.\\{0, 0\\}), for every rank $n \\ge 1$ there exists $k \\ge 1$ such that $n^k$ is a universal killing exponent, and explicitly the quasi-polynomial pure-rank-power exponent $n^{2\\lceil \\log_2 n \\rceil}$ (improving on $n!\\,n^n$) kills every rank-$n$ group scheme; consequently $\\operatorname{opt}(n) \\ne 0$ and $p \\mid \\operatorname{opt}(n) \\iff p \\mid n$ for every prime $p$. \\item A general primary-reduction theorem: $M$ is a universal killing exponent in rank $n$ whenever $d \\cdot r \\mid M$ for every factorization $n = dm$ with $m = p^r$ a prime power and $r$ universal in rank $m$. As immediate corollaries, we formalize Murty--Zong's theorem $\\operatorname{opt}(n) = n$ for every square-free rank $n \\ge 1$ (including $\\operatorname{opt}(6) = 6$), and pair it with $\\operatorname{opt}(4) = 8$ and $G_4 \\times \\mu_3$ to certify $\\operatorname{opt}(12) = 24$. \\item Exact closed forms $\\operatorname{opt}(1) = 1$, $\\operatorname{opt}(2) = 2$, $\\operatorname{opt}(3) = 3$, $\\operatorname{opt}(p) = p$ for every prime $p$, $\\operatorname{opt}(4) = 8$, $\\operatorname{opt}(6) = 6$, $\\operatorname{opt}(12) = 24$, and $\\operatorname{opt}(n) = n$ for all square-free $n$; for every prime power $p^{r+1}$, $[p^{3r+1}] = 1$ (and $[p^3] = 1$ in every prime-square rank $p^2$), while in ranks $8$ and $9$ we obtain $[32] = 1$ ($\\operatorname{opt}(8) \\in \\{8, 16, 32\\}$) and $[27] = 1$ ($\\operatorname{opt}(9) \\in \\{9, 27\\}$). \\end{enumerate} All explicit uniform and prime-power bounds flow from translation-trace cyclicity $\\Tr(U)(U - I) = 0$, the Cayley--Hamilton power recurrence $\\sum c_i x^{ij} = 0$, and integral Newton identities proved via Leibniz differentiation of $\\detop(I - XM)$.",
+    "ai_assistance_disclosure": "Formulated, proved, and audited with AI assistance (Codex/Gemini) directed by Romain Kocupyr; every formal theorem is deterministically kernel-checked in Lean 4.36.0.",
+    "references": [
+      {
+        "title": "Schémas en groupes (SGA 3), Exposé VIIA (Prop. 8.5, Cor. 8.5.2, Rem. 8.5.3) and Exposé VIII (Rem. 7.3.1)",
+        "authors": [
+          "Michel Demazure",
+          "Alexander Grothendieck",
+          "Pierre Deligne"
+        ],
+        "identifier": "https://webusers.imj-prg.fr/~patrick.polo/SGA3/",
+        "relationship": "formalizes"
+      },
+      {
+        "title": "Group schemes of prime order",
+        "authors": [
+          "John Tate",
+          "Frans Oort"
+        ],
+        "identifier": "https://www.numdam.org/item/ASENS_1970_4_3_1_1_0/",
+        "relationship": "formalizes"
+      },
+      {
+        "title": "Group schemes of square free order",
+        "authors": [
+          "V. Kumar Murty",
+          "Y. Zong"
+        ],
+        "identifier": "arXiv:1609.02988",
+        "relationship": "formalizes"
+      },
+      {
+        "title": "Frobenius orbit maps and rank-four group schemes",
+        "authors": [
+          "Akhil Mathew"
+        ],
+        "identifier": "https://hexagonmath.org/2609.00110v1",
+        "relationship": "background"
+      },
+      {
+        "title": "Mathlib Counterexamples/GrothendieckPower.lean: A finite free group scheme of rank four that is not killed by four (authored by Akhil Mathew, crediting construction and formalization to Codex and Claude)",
+        "authors": [
+          "Akhil Mathew"
+        ],
+        "identifier": "https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Counterexamples/GrothendieckPower.lean",
+        "relationship": "background"
+      },
+      {
+        "title": "Formal Conjectures: FiniteLocallyFreeGroupSchemeExponent",
+        "authors": [
+          "The Formal Conjectures Authors"
+        ],
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean",
+        "relationship": "formalizes"
+      },
+      {
+        "title": "Universal Killing Exponents for Finite Locally Free Group Schemes (accompanying note paper/PAPER_NOTE.pdf)",
+        "authors": [
+          "Romain Kocupyr"
+        ],
+        "identifier": "https://github.com/RoaminS/sga3-group-scheme-exponent-lean4/blob/palomar-v4.36/paper/PAPER_NOTE.pdf",
+        "relationship": "formalizes"
+      }
+    ]
+  },
+  "platforms": {
+    "palomar_registry": {
+      "role": "formal_verification",
+      "mints_conflicting_doi": false,
+      "url": "https://submit.palomar-registry.org/",
+      "files": [
+        "formalization.yaml",
+        "comparator.json",
+        "Challenge.lean",
+        "Solution.lean"
+      ],
+      "commit": "786a798d14871dfb6269c6232f53041df4d90eab"
+    },
+    "zenodo": {
+      "role": "software_doi",
+      "mints_conflicting_doi": false,
+      "url": "https://zenodo.org/account/settings/github/",
+      "files": [
+        ".zenodo.json",
+        "CITATION.cff"
+      ],
+      "trigger": "gh release create v1.0.0 --repo RoaminS/sga3-group-scheme-exponent-lean4"
+    },
+    "software_heritage": {
+      "role": "intrinsic_swhid",
+      "mints_conflicting_doi": false,
+      "url": "https://archive.softwareheritage.org/save/",
+      "files": [
+        "codemeta.json"
+      ],
+      "save_code_now_url": "https://archive.softwareheritage.org/save/origin/https://github.com/RoaminS/sga3-group-scheme-exponent-lean4/visit/type/git/"
+    },
+    "hal": {
+      "role": "preprint_or_arxiv_mirror_cnrs_inria",
+      "mints_conflicting_doi": false,
+      "url": "https://hal.science/submit/index",
+      "sword_endpoint": "https://api.archives-ouvertes.fr/sword/hal/",
+      "files": [
+        "paper/PAPER_NOTE.pdf",
+        "paper/HAL_TEI.xml",
+        "codemeta.json"
+      ],
+      "domains": [
+        "math.math-ag"
+      ],
+      "note": "No arXiv endorsement barrier; supports both preprint PDF and software deposit linked to Software Heritage."
+    },
+    "arxiv": {
+      "role": "canonical_preprint_gold_standard",
+      "mints_conflicting_doi": true,
+      "url": "https://arxiv.org/submit",
+      "files": [
+        "paper/arxiv_v1.tar.gz"
+      ],
+      "primary_category": "math.AG",
+      "cross_lists": [
+        "math.QA"
+      ]
+    },
+    "valency": {
+      "role": "instant_doi_ai_review_alternative",
+      "mints_conflicting_doi": true,
+      "url": "https://www.valency.io/publishing/",
+      "files": [
+        "paper/PAPER_NOTE.pdf",
+        "paper/PUBLISH_MANIFEST.json"
+      ],
+      "note": "Instant DOI + automated AI review (OCRS) + live DOI/arXiv citation check; use as primary preprint DOI if not submitting to arXiv, or link existing arXiv/Zenodo DOI to avoid duplicate DOIs."
+    },
+    "optional_backups_use_only_if_needed": {
+      "figshare": {
+        "url": "https://figshare.com/",
+        "note": "Backup software/data DOI only if not using Zenodo."
+      },
+      "preprints_org": {
+        "url": "https://www.preprints.org/",
+        "note": "MDPI-backed 24h preprint DOI; avoid duplicating if already posting to arXiv or Valency."
+      },
+      "research_square": {
+        "url": "https://www.researchsquare.com/",
+        "note": "Best used via Springer Nature In Review journal integration."
+      },
+      "qeios": {
+        "url": "https://www.qeios.com/",
+        "note": "Open post-publication review platform; avoid duplicating canonical arXiv/HAL preprints."
+      }
+    }
+  }
+}

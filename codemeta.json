@@ -1,0 +1,41 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Universal Killing Exponents for Finite Locally Free Group Schemes (SGA 3: opt(4) = 8, opt(12) = 24, squarefree opt(n) = n, primary reduction, n^(2 ceil(log_2 n)))",
+  "description": "Lean 4 (v4.36.0) formalization of 21 unconditional theorems on killing exponents of finite locally free group schemes: SGA 3 Exp. VIIA Prop. 8.5 (over fields), SGA 3 Exp. VIIA Cor. 8.5.2 (over reduced bases), and Deligne's theorem (commutative group schemes)—all three universe-polymorphic in Type u, Type v—together with eighteen Type 0 theorems on IsUniversalKillingExponent.{0, 0} (matching google-deepmind/formal-conjectures): existence of a universal killing exponent n^k, the explicit factorial-power bound n! * n^n, the sharp quasi-polynomial pure-rank-power bound n^(2 * ceil(log_2 n)) for every rank n >= 1, non-vanishing of opt(n), exact prime-support characterization p | opt(n) <-> p | n, exact prime-rank formula opt(p) = p for every prime p, universal exponent p^3 for every prime-square rank p^2, sub-cubic universal exponent p^(3r+1) for every prime-power rank p^(r+1), a general primary-reduction theorem reducing composite ranks n to prime-power divisors p^r | n, a full Lean 4 formalization of Murty and Zong's square-free theorem opt(n) = n for every square-free rank n >= 1, exact values opt(1) = 1, opt(2) = 2, opt(3) = 3, opt(4) = 8 (universal upper bound [8] = 1 paired with a self-contained order-8 witness over Z[a,b]/(a^3,b^3,2-a^2b)), opt(6) = 6, and opt(12) = 24, plus universal upper bounds [32] = 1 in rank 8 (opt(8) in {8, 16, 32}) and [27] = 1 in rank 9 (opt(9) in {9, 27}). Exact values of opt(8), opt(9), and the general closed form across higher non-square-free prime powers remain open.",
+  "version": "v1.0.0",
+  "datePublished": "2026-12-15",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "programmingLanguage": [
+    "Lean 4",
+    "Python"
+  ],
+  "runtimePlatform": "leanprover/lean4:v4.36.0",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Romain",
+      "familyName": "Kocupyr",
+      "@id": "https://orcid.org/0009-0004-3798-8232"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Formal Verification",
+    "Mathlib",
+    "Palomar Registry",
+    "math.AG",
+    "math.QA",
+    "14L15",
+    "16T05"
+  ],
+  "developmentStatus": "active",
+  "codeRepository": "https://github.com/RoaminS/sga3-group-scheme-exponent-lean4",
+  "url": "https://github.com/RoaminS/sga3-group-scheme-exponent-lean4",
+  "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040",
+  "softwareHelp": {
+    "@type": "CreativeWork",
+    "name": "Comparator-checked Lean 4 formalization (21 declarations)",
+    "url": "https://github.com/RoaminS/sga3-group-scheme-exponent-lean4/blob/main/paper/PAPER_NOTE.pdf"
+  }
+}

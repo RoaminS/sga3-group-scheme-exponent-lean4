@@ -27,15 +27,17 @@
 \DeclareMathOperator{\Hom}{Hom}
 \DeclareMathOperator{\detop}{det}
 
-\title[Universal Killing Exponents: $\operatorname{opt}(4)=8$, $\operatorname{opt}(12)=24$, Square-Free, $n^{2\lceil \log_2 n \rceil}$]{Universal Killing Exponents for Finite Locally Free Group Schemes: $\operatorname{opt}(4) = 8$, $\operatorname{opt}(12) = 24$, Primary Reduction, Square-Free Ranks, and the Quasi-Polynomial Bound $n^{2\lceil \log_2 n \rceil}$}
+\title[Universal Killing Exponents for Finite Group Schemes]{Universal Killing Exponents for Finite Locally Free Group Schemes: $\operatorname{opt}(4) = 8$, $\operatorname{opt}(12) = 24$, Primary Reduction, Square-Free Ranks, and the Quasi-Polynomial Bound $n^{2\lceil \log_2 n \rceil}$}
 
 \author{Romain Kocupyr}
+\email{rkocupyr@gmail.com}
+\urladdr{https://github.com/RoaminS/sga3-group-scheme-exponent-lean4}
 \date{December 13, 2026}
 
 \begin{document}
 
 \begin{abstract}
-Grothendieck asked in SGA~3 whether every finite locally free group scheme $G$ of rank $n$ over an arbitrary commutative ring $R$ is killed by $n$. While this holds for commutative group schemes (Deligne), over fields or reduced bases (SGA~3), and for every square-free rank $n$ (Murty--Zong, giving $\operatorname{opt}(n) = n$ for all square-free $n$), rank-$4$ non-commutative counterexamples over $\mathbb{Z}[a,b]/(a^3,b^3,2-a^2b)$ of exact order $8$ (Mathew, \texttt{arXiv:2609.00110}; Mathlib's \texttt{Counterexamples.GrothendieckPower}) rule out $n$ itself as a universal exponent in general, leaving open the optimal universal killing exponent $\operatorname{opt}(n)$ across non-square-free ranks.
+Grothendieck asked in SGA~3 whether every finite locally free group scheme $G$ of rank $n$ over an arbitrary commutative ring $R$ is killed by $n$. While this holds for commutative group schemes (Deligne), over fields or reduced bases (SGA~3), and for every square-free rank $n$ (Murty--Zong, giving $\operatorname{opt}(n) = n$ for all square-free $n$), rank-$4$ non-commutative counterexamples over $\mathbb{Z}[a,b]/(a^3,b^3,2-a^2b)$ of exact order $8$ (Mathew, \texttt{hexagon:2609.00110}; Mathlib's \texttt{Counterexamples.GrothendieckPower}) rule out $n$ itself as a universal exponent in general, leaving open the optimal universal killing exponent $\operatorname{opt}(n)$ across non-square-free ranks.
 
 We present a self-contained Lean~4 formalization (pinned on branch \texttt{palomar-v4.36} to Lean~\texttt{v4.36.0} and Mathlib~\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}, with \texttt{lake comparator} verification of all twenty-one declarations in \texttt{Solution.lean} under strictly \texttt{\{propext, Classical.choice, Quot.sound\}} and zero \texttt{sorry} across all proof modules, outside the twenty-one deliberate placeholders in \texttt{Challenge.lean}) establishing twenty-one unconditional theorems:
 \begin{enumerate}
@@ -59,7 +61,7 @@ A positive integer $m \in \mathbb{N}^+$ is a \emph{universal killing exponent in
 \]
 with $\inf \emptyset = 0$. In Lean~4, matching \cite{FormalConjectures}, the eighteen compared \texttt{optimal\_exponent.variants.*} declarations instantiate \texttt{IsUniversalKillingExponent.\{0, 0\}} (quantifying over rings $R$ and Hopf algebras $A$ in \texttt{Type 0}); Remark~\ref{rem:universes} explains the cross-universe transfer.
 
-By Deligne's theorem \cite{TateOort1970}, every commutative finite locally free group scheme of rank $n$ is killed by $n$; by SGA~3, Exp.~VIIA, Prop.~8.5 and Cor.~8.5.2, the same holds over any field or reduced base ring. Murty and Zong \cite{MurtyZong2016} proved $\operatorname{opt}(n) = n$ for every square-free $n$, while Torti \cite{Torti2024,Torti2026} establishes positive cases over local Artin rings. Conversely, Akhil Mathew's rank-$4$ construction \cite{Mathew2026Paper} (and Mathlib's \texttt{Counterexamples.GrothendieckPower} \cite{Mathew2026Mathlib}, authored by Akhil Mathew and crediting the construction and formalization to Codex and Claude) exhibits a rank-$4$ group scheme over $\mathbb{Z}[a,b]/(a^3,b^3,2-a^2b)$ of exact order $8$ (hence $8 \mid \operatorname{opt}(4)$), and prime-square rank-$p^2$ counterexamples were subsequently constructed \cite{GrothendieckRankP2}, ruling out $n$ itself as a universal exponent in general.
+By Deligne's theorem \cite{TateOort1970}, every commutative finite locally free group scheme of rank $n$ is killed by $n$; by SGA~3, Exp.~VIIA, Prop.~8.5 and Cor.~8.5.2, the same holds over any field or reduced base ring. Murty and Zong \cite{MurtyZong2016} proved $\operatorname{opt}(n) = n$ for every square-free $n$, while Torti \cite{Torti2024,Torti2026} establishes positive cases over local Artin rings. Conversely, Akhil Mathew's rank-$4$ construction \cite{Mathew2026Paper} (and Mathlib's \texttt{Counterexamples.GrothendieckPower} \cite{Mathew2026Mathlib}, authored by Akhil Mathew and crediting the construction and formalization to Codex and Claude) exhibits a rank-$4$ group scheme over $\mathbb{Z}[a,b]/(a^3,b^3,2-a^2b)$ of exact order $8$ (hence $8 \mid \operatorname{opt}(4)$), and the same project contains counterexamples of rank $p^2$ for every prime $p$ \cite{GrothendieckRankP2}, ruling out $n$ itself as a universal exponent in general.
 
 \begin{theorem}[Classical SGA~3 and Deligne theorems]\label{thm:classical}
 Let $n \in \mathbb{N}^+$. Every finite locally free group scheme of rank $n$ over a field, over a reduced commutative ring, or that is commutative over any commutative ring is killed by $n$.
@@ -80,8 +82,8 @@ Within the \texttt{Type 0} universal-exponent framework (\texttt{IsUniversalKill
 \begin{theorem}[Primary reduction, square-free ranks, exact small/composite ranks, and prime powers]\label{thm:powers}
 Within \texttt{IsUniversalKillingExponent.\{0, 0\}}:
 \begin{enumerate}
-  \item \textbf{Primary reduction (\texttt{primary\_reduction}):} $M \in \mathbb{N}^+$ is a universal killing exponent in rank $n$ whenever for every factorization $n = d m$ with $m = p^r$ a prime power there exists a universal killing exponent $e$ in rank $m$ with $d \cdot e \mid M$.
-  \item \textbf{Square-free ranks (\texttt{squarefree}):} $\operatorname{opt}(n) = n$ for every square-free $n \in \mathbb{N}^+$ (formalizing Murty--Zong \cite{MurtyZong2016}; in particular $\operatorname{opt}(1)=1$, $\operatorname{opt}(2)=2$, $\operatorname{opt}(3)=3$, $\operatorname{opt}(6)=6$, and $\operatorname{opt}(p)=p$ for every prime $p$).
+  \item \textbf{Primary reduction} (\texttt{primary\_reduction}): $M \in \mathbb{N}^+$ is a universal killing exponent in rank $n$ whenever for every factorization $n = d m$ with $m = p^r$ a prime power there exists a universal killing exponent $e$ in rank $m$ with $d \cdot e \mid M$.
+  \item \textbf{Square-free ranks} (\texttt{squarefree}): $\operatorname{opt}(n) = n$ for every square-free $n \in \mathbb{N}^+$ (formalizing Murty--Zong \cite{MurtyZong2016}; in particular $\operatorname{opt}(1)=1$, $\operatorname{opt}(2)=2$, $\operatorname{opt}(3)=3$, $\operatorname{opt}(6)=6$, and $\operatorname{opt}(p)=p$ for every prime $p$).
   \item \textbf{Exact non-square-free ranks:} $\operatorname{opt}(4) = 8$ and $\operatorname{opt}(12) = 24$.
   \item \textbf{Prime powers:} For every prime $p$ and every $r \ge 0$, $p^{3r + 1}$ is a universal killing exponent in rank $p^{r+1}$. In particular, $p^3$ is a universal killing exponent in rank $p^2$ (forcing $\operatorname{opt}(p^2) \in \{p^2, p^3\}$ for every prime $p$).
   \item \textbf{Ranks $8$ and $9$:} $32$ and $27$ are universal killing exponents in ranks $8$ and $9$ respectively (forcing $\operatorname{opt}(8) \in \{8, 16, 32\}$ and $\operatorname{opt}(9) \in \{9, 27\}$).
@@ -104,7 +106,7 @@ Over a field $k$, base change to $K = \overline{k}$ splits $A$ into $d = |\Hom_{
 
 For Deligne's theorem, local cocommutativity makes $C = \End_R(A)$ and $E = \Hom_R(A, C)$ commutative rings with $E$ free of rank $n$ over $C$; the shear automorphism $(\Psi F)(x)(y) = \sum F(x y_{(1)})(y_{(2)})$ satisfies $\Psi L_\beta \Psi^{-1} = u L_\beta$ ($u = \id_A \in C$, $\beta \in E^\times$), and taking $\detop_C$ cancels $\detop_C(L_\beta) \in C^\times$ to leave $u^n = 1$. Local cocommutativity in ranks $1, 2, 3$ (using coassociativity annihilators and antipode spanning in rank $3$) gives $\operatorname{opt}(n) = n$ for $n = 1, 2, 3$.
 
-\section{Translation-Trace Cyclicity and Exact Rank $4$: $\operatorname{opt}(4) = 8$}
+\section{Translation-Trace Cyclicity and Exact Rank \texorpdfstring{$4$: $\operatorname{opt}(4) = 8$}{4: opt(4) = 8}}
 
 \begin{lemma}[Trace annihilation of translations]\label{lem:trans-trace}
 For any finite free commutative Hopf algebra $A$ of rank $n$ over $R$ and any translation automorphism $U = (\id_A \otimes h) \circ \Delta$ of an $R$-point $h \colon A \to R$, let $\tau := \Tr_R(U) \in R$. Then $\tau(h - \varepsilon) = 0$ and $\tau(U - I) = 0$.
@@ -116,7 +118,7 @@ Since $U$ is an $R$-algebra homomorphism and $A$ is commutative, $L_{(U(x)-x)y} 
 
 In rank $4$, writing $\chi_T(t) = t^4 - a t^3 + b t^2 - c t + d$ with $d = \detop(T) \in R^\times$, $c = d\Tr(T^{-1})$, $2b = a^2 - \Tr(T^2)$, and $\chi_T(1) = 0$, Lemma~\ref{lem:trans-trace} gives $a(T-I) = c(T-I) = \Tr(T^2)(T^2-I) = 0$, whence $H := T^4 - I = -b(T^2-I) = (1+d)(T^2-I)$ and $2H = 0$ without dividing by $2$. Comparing $T^4(xy)$ with $T^4(x)T^4(y)$ via multiplicativity of $T^2$ yields $d(1+d) D(x) D(y) = 0$, hence $H(x)H(y) = 0$, $\varepsilon(H(x))\varepsilon(H(y)) = 0$, $H^2 = 0$, and $T^8 = (I+H)^2 = I$. Paired with a self-contained Mathlib-only rank-$4$ order-$8$ witness over $\mathbb{Z}[a,b]/(a^3,b^3,2-a^2b)$ verified in \path{SgaExponent/RankFourWitness.lean} (without importing \texttt{Counterexamples.GrothendieckPower}), this proves $\operatorname{opt}(4) = 8$.
 
-\section{Power Recurrences, Newton Identities, $n^{2\lceil \log_2 n \rceil}$, and Prime Powers}
+\section{Power Recurrences, Newton Identities, \texorpdfstring{$n^{2\lceil \log_2 n \rceil}$}{the Logarithmic Bound}, and Prime Powers}
 
 Let $x := T$ in the commutative subalgebra generated by $T$, $M := T^{-1}$, $\detop(XI - M) = \sum_{i=0}^n c_i X^{n-i}$ ($c_0 = 1$), and $t_i := \Tr(M^i)$, so $t_i(x^i - 1) = 0$ by Lemma~\ref{lem:trans-trace}. Evaluating Cayley--Hamilton $\sum_{i=0}^n c_i T^i = 0$ on coordinate powers $P_j$ and lifting via $\Delta$ yields the universal recurrence
 \[
@@ -138,13 +140,15 @@ Differentiating the Leibniz expansion of $Q(X) = \detop(I - XM) = \sum c_i X^i$ 
 \end{itemize}
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:powers}(1)--(3): Primary reduction, square-free ranks, and $\operatorname{opt}(12) = 24$]
+\begin{proof}[Proof of Theorem~\ref{thm:powers}(1)--(3)]
 Localizing a finite locally free rank-$n$ group scheme at any prime ideal $\mathfrak{p}$ of $R$ and passing to a strict/Henselian-style Artinian fiber split (reproduced in \path{Solution.lean}) decomposes the neutral connected component $G^0_{\mathfrak{p}}$ into a finite locally free group scheme of prime-power rank $m = p^r \mid n$, while the \'etale component group has rank $d = n / m$. Applying $[d]$ maps every section into the neutral component $G^0$, where any universal killing exponent $e$ in rank $m$ annihilates it, yielding $[d e] = 1$ locally and hence $[M] = 1$ globally whenever $d e \mid M$ across all prime-power divisors $m = p^r \mid n$. For square-free $n$, the only prime-power divisors have $r \le 1$, where $\operatorname{opt}(1)=1$ and $\operatorname{opt}(p)=p$, giving $d \cdot m = n \mid n$ and hence $\operatorname{opt}(n) = n$. For $n = 12$, the prime-power divisors are $1, 2, 3, 4$ with exponents $1, 2, 3, 8$, so $d \cdot e \in \{12, 24\}$ always divides $24$; conversely, $\mu_{12}$ forces $12 \mid \operatorname{opt}(12)$ and the product $G_4 \times \mu_3$ retracts onto our rank-$4$ order-$8$ witness $G_4$, forcing $8 \mid \operatorname{opt}(12)$ and hence $\operatorname{lcm}(8, 12) = 24 \mid \operatorname{opt}(12)$, yielding $\operatorname{opt}(12) = 24$.
 \end{proof}
 
 \section{Formal Verification in Lean 4 and Attribution}
 
-On branch \path{palomar-v4.36}, all twenty-one declarations are formalized and verified under Lean~4 (\path{leanprover/lean4:v4.36.0}, full \texttt{module} system across all 20 \texttt{.lean} files) and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. Verification is reproduced via \texttt{lake exe cache get}, \texttt{lake build}, and \texttt{lake comparator --config comparator.json}. The audit surface \path{Challenge.lean} deliberately contains twenty-one \texttt{sorry} placeholders; \path{Solution.lean}, \path{SgaExponent.lean}, and all seventeen modules under \path{SgaExponent/} contain zero \texttt{sorry}, zero custom axioms, and build with zero errors and zero warnings, with all twenty-one compared declarations depending strictly on \texttt{\{propext, Classical.choice, Quot.sound\}}. (In our Colab pre-check, where \texttt{bwrap} is absent, \texttt{lake comparator} ran with \texttt{--inadvisably-no-sandbox}; full Bubblewrap-sandboxed verification is executed by Palomar's CI, where the 10-theorem v2 already passed run \texttt{48972073586}.)
+On branch \path{palomar-v4.36}, all twenty-one declarations are formalized and verified under Lean~4 (\path{leanprover/lean4:v4.36.0}, full \texttt{module} system across all 20 \texttt{.lean} files) and Mathlib commit \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. Verification is reproduced via \texttt{lake exe cache get}, \texttt{lake build}, and \texttt{lake comparator -{}-config comparator.json}. The audit surface \path{Challenge.lean} deliberately contains twenty-one \texttt{sorry} placeholders; \path{Solution.lean}, \path{SgaExponent.lean}, and all seventeen modules under \path{SgaExponent/} contain zero \texttt{sorry}, zero custom axioms, and build with zero errors and zero warnings, with all twenty-one compared declarations depending strictly on \texttt{\{propext, Classical.choice, Quot.sound\}}. (In our Colab pre-check, where \texttt{bwrap} is absent, \texttt{lake comparator} ran with \texttt{-{}-inadvisably-no-sandbox}; full Bubblewrap-sandboxed verification is executed by Palomar's CI, where the 10-theorem v2 already passed run \texttt{48972073586}.)
+
+\emph{Registry status.} Version~2 of the Palomar entry \texttt{PALOMAR-2026-12-12-000040} \cite{Palomar40} registers an earlier commit with \emph{ten} of the twenty-one declarations: the three \texttt{killed\_by\_rank} variants, \texttt{exists\_power}, \texttt{ne\_zero}, \texttt{prime\_dvd\_iff}, and $\operatorname{opt}(1)=1$, $\operatorname{opt}(2)=2$, $\operatorname{opt}(3)=3$, $\operatorname{opt}(4)=8$. The other eleven declarations, including \texttt{log\_bound}, \texttt{prime\_power}, \texttt{primary\_reduction}, \texttt{squarefree}, and $\operatorname{opt}(12)=24$, are not covered by that registered version. The source is at \url{https://github.com/RoaminS/sga3-group-scheme-exponent-lean4}.
 
 \begin{table}[ht]
 \centering
@@ -175,11 +179,18 @@ Module & Role & Lines \\
 \path{SgaExponent/PrimePower.lean} & Prime-square $[p^3] = 1$ and prime-power $[p^{3r+1}] = 1$ & 227 \\
 \bottomrule
 \end{tabular}
-\caption{Structure of the \texttt{palomar-v4.36} Lean~4 project (\texttt{leanprover/lean4:v4.36.0}, Mathlib \texttt{fc4f59e5}; 0 errors, 0 warnings in all proof modules; \texttt{lake comparator --config comparator.json} accepts all 21 declarations under \texttt{\{propext, Classical.choice, Quot.sound\}}).}
+\caption{Structure of the \texttt{palomar-v4.36} Lean~4 project (\texttt{leanprover/lean4:v4.36.0}, Mathlib \texttt{fc4f59e5}; 0 errors, 0 warnings in all proof modules; \texttt{lake comparator -{}-config comparator.json} accepts all 21 declarations under \texttt{\{propext, Classical.choice, Quot.sound\}}).}
 \end{table}
 
 \subsection*{Attribution and Related Formalizations}
 Base-change and Artinian/neutral-component helpers in \path{SgaExponent/Functoriality.lean} and \path{SgaExponent/FieldPower.lean} are adapted under Apache~2.0 from Guillaume Baud and the Left to Solve contributors (\path{lefttosolve2/open-math-agents}, PR~\#4358, blob \path{02654fca0806b3fc3282225271d36e55c8b7fb72}; notices preserved in \path{licenses/}). The rank-$4$ lower bound $8 \mid \operatorname{opt}(4)$ builds on the order-$8$ counterexample phenomenon discovered by Akhil Mathew \cite{Mathew2026Paper,Mathew2026Mathlib} (where the Mathlib file authored by Akhil Mathew credits construction and formalization to Codex and Claude); \path{SgaExponent/RankFourWitness.lean} independently verifies an explicit rank-$4$ order-$8$ witness using Mathlib only (without importing \texttt{Counterexamples.GrothendieckPower}), paired with our separate universal upper bound $[8] = 1$ in \path{SgaExponent/RankFour.lean}.
+
+\subsection*{Use of AI and Responsibility}
+The formulation of the results, the proofs, the Lean development, and their auditing were carried out with
+AI systems (OpenAI Codex and Google Gemini) directed by the author; the text of this note was also prepared with AI
+assistance, and Anthropic's Claude was used to check the bibliography and revise the text. The formal statements
+are checked by the Lean~4.36.0 kernel, which certifies the Lean declarations but not the informal exposition,
+the literature comparison, or novelty. The AI systems are not authors.
 
 \begin{thebibliography}{10}
 \bibitem{SGA3}
@@ -189,22 +200,25 @@ M.~Demazure and A.~Grothendieck, \emph{Sch\'emas en groupes (SGA~3)}, re-edition
 J.~Tate and F.~Oort, \emph{Group schemes of prime order}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ (4) \textbf{3} (1970), 1--21.
 
 \bibitem{MurtyZong2016}
-V.~K.~Murty and Y.~Zong, \emph{Group schemes of square free order}, arXiv:1609.02988 (2016).
+V.~Kumar Murty and Y.~Zong, \emph{Group schemes of square free order}, arXiv:1609.02988 (2016).
 
 \bibitem{Torti2024}
-E.~Torti, \emph{Lagrange's theorem for a family of finite flat group schemes over local Artin rings}, arXiv:2411.12129 (2024).
+E.~Torti, \emph{Lagrange's theorem for a class of finite flat group schemes over local Artin rings}, Doc.\ Math.\ (2025), \texttt{doi:10.4171/dm/1055}; arXiv:2411.12129 (2024).
 
 \bibitem{Torti2026}
-E.~Torti, \emph{Order vs exponent for finite flat group schemes}, Polynesian J.\ Math.\ \textbf{4} (2026), no.~6.
+E.~Torti, \emph{Order vs exponent for finite flat group schemes}, Polynesian J.\ Math.\ \textbf{4} (2026), no.~6, 1--12.
 
 \bibitem{Mathew2026Paper}
-A.~Mathew, \emph{Frobenius orbit maps and rank-four group schemes}, arXiv:2609.00110 (2026).
+A.~Mathew, \emph{Frobenius orbit maps and rank-four group schemes}, Hexagon preprint \texttt{hexagon:2609.00110v1} (2026), \url{https://hexagonmath.org/2609.00110v1}.
 
 \bibitem{Mathew2026Mathlib}
 A.~Mathew, \emph{A finite free group scheme of rank four that is not killed by four}, Mathlib \path{Counterexamples/GrothendieckPower.lean}, commit \path{0df444a360eaa60ab8c11dca51a86af692955474} (2026; construction and formalization credited therein to Codex and Claude).
 
 \bibitem{GrothendieckRankP2}
 \path{j2d9w5xtjn-png/GrothendieckRankP2}, Lean~4 formalization of rank-$p^2$ counterexamples to Grothendieck's question (2026).
+
+\bibitem{Palomar40}
+R.~Kocupyr, \emph{Universal killing exponents for finite locally free group schemes (SGA 3, including opt(3) = 3 and opt(4) = 8)}, Palomar Registry, \texttt{PALOMAR-2026-12-12-000040}, version 2 (2026), \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000040&version=2}.
 
 \bibitem{FormalConjectures}
 Google DeepMind, \emph{Formal Conjectures}, \path{FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean} (2026).

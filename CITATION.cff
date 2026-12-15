@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: If you use or cite this Lean 4 formalization, please cite it using the metadata
+  below.
+type: software
+title: 'Universal Killing Exponents for Finite Locally Free Group Schemes (SGA 3:
+  opt(4) = 8, opt(12) = 24, squarefree opt(n) = n, primary reduction, n^(2 ceil(log_2
+  n)))'
+authors:
+- family-names: Kocupyr
+  given-names: Romain
+  orcid: https://orcid.org/0009-0004-3798-8232
+license: Apache-2.0
+date-released: '2026-12-15'
+keywords:
+- Lean 4
+- formal verification
+- Mathlib
+- Palomar Registry
+- math.AG
+- math.QA
+- 14L15
+- 16T05
+version: v1.0.0
+repository-code: https://github.com/RoaminS/sga3-group-scheme-exponent-lean4
+url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000040
