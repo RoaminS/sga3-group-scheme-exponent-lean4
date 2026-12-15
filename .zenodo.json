@@ -31,18 +31,18 @@
     {
       "scheme": "url",
       "identifier": "https://webusers.imj-prg.fr/~patrick.polo/SGA3/",
-      "relation": "isSupplementTo"
+      "relation": "cites"
     },
     {
       "scheme": "url",
       "identifier": "https://www.numdam.org/item/ASENS_1970_4_3_1_1_0/",
-      "relation": "isSupplementTo",
+      "relation": "cites",
       "resource_type": "publication-article"
     },
     {
       "scheme": "arxiv",
       "identifier": "arXiv:1609.02988",
-      "relation": "isSupplementTo",
+      "relation": "cites",
       "resource_type": "publication-preprint"
     },
     {
@@ -60,7 +60,7 @@
     {
       "scheme": "url",
       "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean",
-      "relation": "isSupplementTo",
+      "relation": "cites",
       "resource_type": "other"
     },
     {
